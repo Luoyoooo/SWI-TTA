@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "n_files": 11,
-  "total_size_bytes": 15476480,
+  "total_size_bytes": 15476632,
   "total_size_mb": 14.76,
   "files": {
     "benchmark_overview.json": {
@@ -25,8 +25,8 @@
       "sha256": "f4e06a3ab6989797d968ff381dde1feb4e9ea2181b72af66c15809ab9fbe46dd"
     },
     "operational_protocol_audit.json": {
-      "size_bytes": 112163,
-      "sha256": "89054cc2cf686277c4ad4a4b95e6d12e130b2837c5529c6e14ae2d4c6d595970"
+      "size_bytes": 112315,
+      "sha256": "e5c0b5e38129ef374f22ca7f4285e93c8af80f7e242a87645ed27756799a1ea3"
     },
     "operational_protocol_records.npz": {
       "size_bytes": 10049024,

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "swi-tta"
 version = "1.0.0"
-description = "SWI-TTA: Noise-floor regime diagnostics, forward-solver convergence auditing, and operational test-time adaptation for deep surface-wave dispersion inversion."
+description = "Station selection, forward-solver verification and test-time refinement for surface-wave dispersion inversion."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

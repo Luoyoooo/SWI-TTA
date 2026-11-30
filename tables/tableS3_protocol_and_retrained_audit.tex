@@ -1,19 +1,19 @@
 \begin{table}[width=\textwidth,pos=htbp]
-\caption{Closed-loop evaluation of four-step operational protocol across fourteen cohorts (Part~A), Retrained-only benchmark sensitivity (Part~B), and deep high-misfit smoothing ablation with independent Dunkin compound-matrix solver verification (Part~C).}
+\caption{Station selection and full-array early stopping (Part~A), retrained checkpoints (Part~B), and deep regularization and solver checks (Part~C).}
 \label{tab:supp_protocol_retrained_ablation}
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
-\noindent\textbf{Part A: Closed-loop operational four-step protocol summary (live execution across all 14 cohorts)}\\[2pt]
+\noindent\textbf{Part A: Station selection versus full-array early stopping across 14 cohorts}\\[2pt]
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc}
 \toprule
-Cohort \& Backbone & Rule & 50-Step & Holdout ES & Protocol & Routed (Rev.) & \texttt{disba} Saved \\
+Cohort \& Backbone & Rule & 50-Step & Full-array HES & Protocol & Routed (Rev.) & \texttt{disba} Saved \\
 \midrule
 LB-Matched (Val, OSW) & $r_0 \ge 2.0$ + HES & -59.14\% & -58.00\% & \textbf{-57.46\%} & 93.6\% (0.00\%) & -11.2\% \\
 Shallow Bench. (Val, OSW) & $r_0 \ge 2.0$ + HES & -3.04\% & -10.99\% & \textbf{-23.16\%} & 36.7\% (0.11\%) & +50.9\% \\
 Deep Bench. (Val, OSW) & $[1.25, 3.0]$ + HES & +8.01\% & -3.85\% & \textbf{-3.51\%} & 12.7\% (0.15\%) & +77.2\% \\
 \midrule
 LB-Matched (Test, OSW) & $r_0 \ge 2.0$ + HES & -52.01\% & -50.51\% & \textbf{-50.18\%} & 94.5\% (0.00\%) & -12.1\% \\
-Shallow Bench. (Test, OSW) & $r_0 \ge 2.0$ + HES & -6.74\% & -- & \textbf{-25.81\%} & 37.6\% (0.12\%) & +50.0\% \\
+Shallow Bench. (Test, OSW) & $r_0 \ge 2.0$ + HES & -6.74\% & -14.25\% & \textbf{-25.81\%} & 37.6\% (0.12\%) & +50.0\% \\
 Deep Bench. (Test, OSW) & $[1.25, 3.0]$ + HES & +21.86\% & -3.29\% & \textbf{-3.30\%} & 13.0\% (0.13\%) & +76.9\% \\
 \midrule
 Sh. Multi-Struct. (OSW, All/Ret.) & $r_0 \ge 2.0$ + HES & -4.48\% / +4.73\% & -12.15\% / -2.54\% & \textbf{-22.86\% / -13.93\%} & 42.9\% (0.17\%) & +44.2\% \\
@@ -61,5 +61,5 @@ Small step + smooth (0.005, 0.50) & +13.20\% & +12.95\% & +28.65\% & 5.40\% / 3.
 Small step + heavy (0.005, 2.00) & +10.00\% & +9.55\% & +25.05\% & 6.07\% / 2.98\% & 41.5\% & 0.60$\times$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\footnotesize{OSW: OpenSWI; DF: DispFormer; HES: Holdout ES. Part~A executes \texttt{swi\_tta.adaptation.safe\_tta.run\_operational\_protocol} end-to-end (validation-locked $r_0$ routing + unfrozen Holdout ES + converged full-kept \texttt{disba} rollback; routed fractions cross-verified against \texttt{operational\_protocol\_records.npz}). Aggregation matches main-text tables: ratio of checkpoint means on primary test benchmarks (Table~\ref{tab:benchmark_overview}) and mean of per-checkpoint relative changes on validation and diagnostic cohorts (Tables~\ref{tab:cross_backbone_diagnostics}--\ref{tab:safe_tta_audit}). Primary test Retrained-only protocol: -52.38\% (LB-Matched), -13.88\% (Shallow Bench.), and -3.83\% (Deep Bench.). Part~C separates $\Delta$RMSE without rollback (w/o RB) and with exact \texttt{disba} rollback (w/ RB); $>10$\,km $\Delta$SSE share ($\Delta\text{SSE}_{z>10} / \Delta\text{SSE}_{\text{res}}$) exceeds $100\%$ (e.g., $239.0\%$) when $z \le 10$\,km improves while $z > 10$\,km degrades. Independent $6\times 6$ Dunkin compound-matrix check on sample \#9391: 132/132 periods solved, $\max|\Delta c| = 7.79\times 10^{-7}$\,km/s ($0.000087\%$ relative difference), confirming $0.65\%$ vs.\ $63.84\%$ HO misfit.}
+\par\vspace{3pt}\noindent\footnotesize{OSW: OpenSWI. DF: DispFormer. HES: Holdout ES. Synthetic changes use aligned zero-shot as baseline. Call savings use full-array HES as baseline (negative values indicate extra calls). Part~A executes \texttt{swi\_tta.adaptation.safe\_tta.run\_operational\_protocol} end-to-end (validation-locked $r_0$ routing + unfrozen Holdout ES + converged full-kept \texttt{disba} rollback; routed fractions cross-verified against \texttt{operational\_protocol\_records.npz}). Aggregation matches main-text tables: ratio of checkpoint means on primary test benchmarks (Table~\ref{tab:benchmark_overview}) and mean of per-checkpoint relative changes on validation and diagnostic cohorts (Tables~\ref{tab:cross_backbone_diagnostics}--\ref{tab:safe_tta_audit}). Primary test Retrained-only protocol (vs.\ unrouted HES): -52.38\% vs.\ -52.38\% (LB-Matched), -13.88\% vs.\ -1.02\% (Shallow Bench.; all-checkpoint RMSE 13.47\% lower than full-array HES, paired difference on aligned zero-shot scale $-11.55$\,pp, $95\%$ CI $[-11.96, -11.17]$, rollback shift $<0.03$\,pp, $118\,049$ vs.\ $236\,159$ calls/ckpt, $21.6$\,ms/sta vs.\ $31.1$\,ms/sta), and -3.83\% vs.\ -3.98\% (Deep Bench.; $27\,051$ vs.\ $116\,886$ calls/ckpt, $9.5$\,ms/sta). Part~C separates $\Delta$RMSE without rollback (w/o RB) and with exact \texttt{disba} rollback (w/ RB); $>10$\,km $\Delta$SSE share ($\Delta\text{SSE}_{z>10} / \Delta\text{SSE}_{\text{res}}$) exceeds $100\%$ (e.g., $239.0\%$) when $z \le 10$\,km improves while $z > 10$\,km degrades. Independent $6\times 6$ Dunkin compound-matrix check on sample \#9391: 132/132 periods solved, $\max|\Delta c| = 7.79\times 10^{-7}$\,km/s ($0.000087\%$ relative difference), confirming $0.65\%$ vs.\ $63.84\%$ HO misfit.}
 \end{table}

@@ -5,7 +5,7 @@ const FALLBACK_COHORTS = [
   { group: "validation", display_label: "Shallow Bench. (Val, OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -3.04, holdout_es_delta_rmse_pct: -10.99, protocol_delta_rmse_pct: -23.16, routed_pct: 36.73, reverted_pct_of_all: 0.11, disba_call_savings_pct: 50.90 } },
   { group: "validation", display_label: "Deep Bench. (Val, OpenSWI)", regime: "deep", is_field: false, all_checkpoints: { step50_delta_rmse_pct: 8.01, holdout_es_delta_rmse_pct: -3.85, protocol_delta_rmse_pct: -3.51, routed_pct: 12.67, reverted_pct_of_all: 0.15, disba_call_savings_pct: 77.17 } },
   { group: "primary_synthetic", display_label: "LB-Matched (Test, OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -52.01, holdout_es_delta_rmse_pct: -50.51, protocol_delta_rmse_pct: -50.18, routed_pct: 94.45, reverted_pct_of_all: 0.00, disba_call_savings_pct: -12.13 } },
-  { group: "primary_synthetic", display_label: "Shallow Bench. (Test, OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -6.74, holdout_es_delta_rmse_pct: null, protocol_delta_rmse_pct: -25.81, routed_pct: 37.57, reverted_pct_of_all: 0.12, disba_call_savings_pct: 50.01 } },
+  { group: "primary_synthetic", display_label: "Shallow Bench. (Test, OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -6.74, holdout_es_delta_rmse_pct: -14.25, protocol_delta_rmse_pct: -25.81, routed_pct: 37.57, reverted_pct_of_all: 0.12, disba_call_savings_pct: 50.01 } },
   { group: "primary_synthetic", display_label: "Deep Bench. (Test, OpenSWI)", regime: "deep", is_field: false, all_checkpoints: { step50_delta_rmse_pct: 21.86, holdout_es_delta_rmse_pct: -3.29, protocol_delta_rmse_pct: -3.30, routed_pct: 12.97, reverted_pct_of_all: 0.13, disba_call_savings_pct: 76.86 } },
   { group: "diagnostic", display_label: "Sh. Multi-Struct. (OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -4.48, holdout_es_delta_rmse_pct: -12.15, protocol_delta_rmse_pct: -22.86, routed_pct: 42.95, reverted_pct_of_all: 0.17, disba_call_savings_pct: 44.19 } },
   { group: "diagnostic", display_label: "Sh. Prior-Shift (OpenSWI)", regime: "shallow", is_field: false, all_checkpoints: { step50_delta_rmse_pct: -39.07, holdout_es_delta_rmse_pct: -39.34, protocol_delta_rmse_pct: -40.48, routed_pct: 72.96, reverted_pct_of_all: 0.04, disba_call_savings_pct: 11.35 } },
@@ -23,21 +23,21 @@ const CSRM_DEBIAS = {
     zs: 70.9,
     hes: 21.6,
     flag: 7.4,
-    note: "Calibrated 7-knot classical noise floor (default): protects 70.9% of grid points as zero-shot and cuts exact disba calls by +67.5%."
+    note: "Calibrated 7-knot classical noise floor (default): 21.6% selected for refinement, 78.4% retained at zero-shot, including high-ratio points flagged for review. Solver calls fell by 67.5% versus full-array early stopping."
   },
   "1.5x": {
     sigma: "0.904%",
     zs: 44.0,
     hes: 42.7,
     flag: 13.3,
-    note: "Downward 1.5x debiasing sensitivity check: 44.0% remain zero-shot while 42.7% undergo Holdout ES refinement and 13.3% are flagged >3.0."
+    note: "Downward 1.5x debiasing sensitivity check: 44.0% fall below the selection window, 42.7% undergo Holdout ES refinement and 13.3% are flagged >3.0."
   },
   "1.87x": {
     sigma: "0.725%",
     zs: 26.0,
     hes: 54.7,
     flag: 19.3,
-    note: "Maximal 1.87x debiasing (matching synthetic 1.82-1.92x upward bias): 26.0% remain zero-shot, 54.7% refine with Holdout ES, and 19.3% are flagged."
+    note: "Maximal 1.87x debiasing (matching synthetic 1.82-1.92x upward bias): 26.0% fall below the selection window, 54.7% refine with Holdout ES, and 19.3% are flagged."
   }
 };
 
@@ -107,7 +107,7 @@ function initCsrmDebiasWidget() {
     const d = CSRM_DEBIAS[key];
     if (!d) return;
     segZs.style.width = `${d.zs}%`;
-    segZs.textContent = `Zero-Shot ${d.zs.toFixed(1)}%`;
+    segZs.textContent = `Below window ${d.zs.toFixed(1)}%`;
     segHes.style.width = `${d.hes}%`;
     segHes.textContent = `Holdout ES ${d.hes.toFixed(1)}%`;
     segFlag.style.width = `${d.flag}%`;

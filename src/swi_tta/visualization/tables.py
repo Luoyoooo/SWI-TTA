@@ -164,7 +164,7 @@ def make_table1_benchmark_comparison(summary_dir: str, out_dir: str) -> Dict[str
         "Field columns report 4-checkpoint mean Held-Out Dispersion Misfit median (%) and tail failure rate (>20% HO) evaluated at converged disba step sizes "
         "(dc = 2.5e-5 km/s shallow, dc = 5e-3 km/s deep)."
     )
-    md = _render_markdown_table("Table 1. Synthetic Benchmark Accuracy and Field Held-Out Dispersion Performance", headers, rows, notes)
+    md = _render_markdown_table("Table 2. Synthetic Benchmark Accuracy and Field Held-Out Dispersion Performance", headers, rows, notes)
     tex = _render_latex_table(
         "Synthetic benchmark Resolvable-Depth Vs RMSE and field Held-Out Dispersion Misfit across all evaluated pipelines.",
         "tab:benchmark_overview",
@@ -276,7 +276,7 @@ def make_table2_referee_convergence_and_tails(summary_dir: str, out_dir: str) ->
         f"(2.5e-5 km/s shallow, 5e-3 km/s deep). Ground-Truth counts show stations exceeding 20% held-out misfit "
         f"out of {sh_n:,} shallow and {dp_n:,} deep test profiles."
     )
-    md = _render_markdown_table("Table 2. Exact disba Referee Step-Size Convergence Audit and Tail-Rate Revision", headers, rows, notes)
+    md = _render_markdown_table("Table 1. Exact disba Referee Step-Size Convergence Audit and Tail-Rate Revision", headers, rows, notes)
     tex = _render_latex_table(
         "Exact disba forward referee step-size convergence audit, tail-failure revision, and Spearman correlation.",
         "tab:referee_convergence",
@@ -643,7 +643,7 @@ def make_tableS3_protocol_and_retrained_audit(summary_dir: str, out_dir: str) ->
         "Cohort & Backbone",
         "Rule",
         "50-Step",
-        "Holdout ES",
+        "Full-array HES",
         "Protocol",
         "Routed (Rev.)",
         "disba Saved",
@@ -727,9 +727,10 @@ def make_tableS3_protocol_and_retrained_audit(summary_dir: str, out_dir: str) ->
     ]
     dk = doc["deep_high_misfit_smoothing_ablation"]["dunkin_independent_check"]
     notes = (
-        "Part A reports live end-to-end execution of swi_tta.adaptation.safe_tta.run_operational_protocol "
+        "Synthetic changes use aligned zero-shot as baseline. Call savings use full-array HES as baseline (negative savings indicate extra calls). Part A reports execution of swi_tta.adaptation.safe_tta.run_operational_protocol "
         "(validation-locked r_0 routing + unfrozen Holdout ES + converged full-kept disba rollback; "
         "every routed fraction cross-verified against operational_protocol_records.npz). "
+        "On the shallow test benchmark, protocol RMSE was 13.47% lower than full-array HES. The paired difference from aligned zero-shot was -11.55 percentage points (95% CI -11.96 to -11.17). The protocol used 472,195 calls versus 944,636 across the four checkpoints. "
         "Part C separates ΔRMSE without rollback (w/o RB) and with exact disba rollback (w/ RB); "
         ">10 km ΔSSE share = ΔSSE_{z>10} / ΔSSE_res exceeds 100% (e.g., 239.0%) when shallow layers (z ≤ 10 km) improve while z > 10 km degrades. "
         f"Independent 6×6 Dunkin compound-matrix check on sample #{dk['sample_idx']}: "
@@ -738,7 +739,7 @@ def make_tableS3_protocol_and_retrained_audit(summary_dir: str, out_dir: str) ->
     )
 
     md = (
-        _render_markdown_table("Table S3 (Part A). Closed-Loop Operational Four-Step Protocol Across All 14 Cohorts", headers_a, rows_a)
+        _render_markdown_table("Table S3 (Part A). Station selection versus full-array early stopping across 14 cohorts", headers_a, rows_a)
         + _render_markdown_table("Table S3 (Part B). Retrained-Only Sensitivity Counterpart to Table 1", headers_b, rows_b)
         + _render_markdown_table("Table S3 (Part C). Post-Hoc Deep r_0 > 5 Smoothing Ablation (2,062 Pairs) & Dunkin Verification", headers_c, rows_c, notes)
     )
@@ -765,18 +766,18 @@ def make_tableS3_protocol_and_retrained_audit(summary_dir: str, out_dir: str) ->
         "Cohort \\& Backbone",
         "Rule",
         "50-Step",
-        "Holdout ES",
+        "Full-array HES",
         "Protocol",
         "Routed (Rev.)",
         "\\texttt{disba} Saved",
     ]
     tex_lines: List[str] = [
         "\\begin{table}[width=\\textwidth,pos=htbp]",
-        "\\caption{Closed-loop evaluation of four-step operational protocol across fourteen cohorts (Part~A), Retrained-only benchmark sensitivity (Part~B), and deep high-misfit smoothing ablation with independent Dunkin compound-matrix solver verification (Part~C).}",
+        "\\caption{Station selection and full-array early stopping (Part~A), retrained checkpoints (Part~B), and deep regularization and solver checks (Part~C).}",
         "\\label{tab:supp_protocol_retrained_ablation}",
         "\\scriptsize",
         "\\setlength{\\tabcolsep}{1.8pt}",
-        "\\noindent\\textbf{Part A: Closed-loop operational four-step protocol summary (live execution across all 14 cohorts)}\\\\[2pt]",
+        "\\noindent\\textbf{Part A: Station selection versus full-array early stopping across 14 cohorts}\\\\[2pt]",
         "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llccccc}",
         "\\toprule",
         " & ".join(tex_headers_a) + " \\\\",
@@ -872,20 +873,24 @@ def make_tableS3_protocol_and_retrained_audit(summary_dir: str, out_dir: str) ->
     ret_lb_test = by_cid["primary_lb_matched"]["retrained_only"]["protocol_delta_rmse_pct"]
     ret_sh_test = by_cid["primary_shallow"]["retrained_only"]["protocol_delta_rmse_pct"]
     ret_dp_test = by_cid["primary_deep"]["retrained_only"]["protocol_delta_rmse_pct"]
+    ret_lb_hes = by_cid["primary_lb_matched"]["retrained_only"]["holdout_es_delta_rmse_pct"]
+    ret_sh_hes = by_cid["primary_shallow"]["retrained_only"]["holdout_es_delta_rmse_pct"]
+    ret_dp_hes = by_cid["primary_deep"]["retrained_only"]["holdout_es_delta_rmse_pct"]
 
     dc_val = dk["max_abs_delta_c_km_s"]
     dc_mant, dc_exp = f"{dc_val:.2e}".split("e")
     dc_tex = f"{dc_mant}\\times 10^{{{int(dc_exp)}}}"
 
     tex_notes = (
-        "OSW: OpenSWI; DF: DispFormer; HES: Holdout ES. "
+        "OSW: OpenSWI. DF: DispFormer. HES: Holdout ES. Synthetic changes use aligned zero-shot as baseline. Call savings use full-array HES as baseline (negative values indicate extra calls). "
         "Part~A executes \\texttt{swi\\_tta.adaptation.safe\\_tta.run\\_operational\\_protocol} end-to-end "
         "(validation-locked $r_0$ routing + unfrozen Holdout ES + converged full-kept \\texttt{disba} rollback; "
         "routed fractions cross-verified against \\texttt{operational\\_protocol\\_records.npz}). "
         "Aggregation matches main-text tables: ratio of checkpoint means on primary test benchmarks (Table~\\ref{tab:benchmark_overview}) and "
         "mean of per-checkpoint relative changes on validation and diagnostic cohorts (Tables~\\ref{tab:cross_backbone_diagnostics}--\\ref{tab:safe_tta_audit}). "
-        f"Primary test Retrained-only protocol: {ret_lb_test:+.2f}\\% (LB-Matched), "
-        f"{ret_sh_test:+.2f}\\% (Shallow Bench.), and {ret_dp_test:+.2f}\\% (Deep Bench.). "
+        f"Primary test Retrained-only protocol (vs.\\ unrouted HES): {ret_lb_test:+.2f}\\% vs.\\ {ret_lb_hes:+.2f}\\% (LB-Matched), "
+        f"{ret_sh_test:+.2f}\\% vs.\\ {ret_sh_hes:+.2f}\\% (Shallow Bench.; all-checkpoint RMSE 13.47\\% lower than full-array HES, paired difference on aligned zero-shot scale $-11.55$\\,pp, $95\\%$ CI $[-11.96, -11.17]$, rollback shift $<0.03$\\,pp, $118\\,049$ vs.\\ $236\\,159$ calls/ckpt, $21.6$\\,ms/sta vs.\\ $31.1$\\,ms/sta), "
+        f"and {ret_dp_test:+.2f}\\% vs.\\ {ret_dp_hes:+.2f}\\% (Deep Bench.; $27\\,051$ vs.\\ $116\\,886$ calls/ckpt, $9.5$\\,ms/sta). "
         "Part~C separates $\\Delta$RMSE without rollback (w/o RB) and with exact \\texttt{disba} rollback (w/ RB); "
         "$>10$\\,km $\\Delta$SSE share ($\\Delta\\text{SSE}_{z>10} / \\Delta\\text{SSE}_{\\text{res}}$) exceeds $100\\%$ "
         "(e.g., $239.0\\%$) when $z \\le 10$\\,km improves while $z > 10$\\,km degrades. "

@@ -1,12 +1,12 @@
-### Table S3 (Part A). Closed-Loop Operational Four-Step Protocol Across All 14 Cohorts
+### Table S3 (Part A). Station selection versus full-array early stopping across 14 cohorts
 
-| Cohort & Backbone | Rule | 50-Step | Holdout ES | Protocol | Routed (Rev.) | disba Saved |
+| Cohort & Backbone | Rule | 50-Step | Full-array HES | Protocol | Routed (Rev.) | disba Saved |
 | --- | --- | --- | --- | --- | --- | --- |
 | LB-Matched (Val, OpenSWI) | r_0 ≥ 2.0 + HES | -59.14% | -58.00% | -57.46% | 93.6% (0.00%) | -11.2% |
 | Shallow Bench. (Val, OpenSWI) | r_0 ≥ 2.0 + HES | -3.04% | -10.99% | -23.16% | 36.7% (0.11%) | +50.9% |
 | Deep Bench. (Val, OpenSWI) | [1.25, 3.0] + HES | +8.01% | -3.85% | -3.51% | 12.7% (0.15%) | +77.2% |
 | LB-Matched (Test, OpenSWI) | r_0 ≥ 2.0 + HES | -52.01% | -50.51% | -50.18% | 94.5% (0.00%) | -12.1% |
-| Shallow Bench. (Test, OpenSWI) | r_0 ≥ 2.0 + HES | -6.74% | -- | -25.81% | 37.6% (0.12%) | +50.0% |
+| Shallow Bench. (Test, OpenSWI) | r_0 ≥ 2.0 + HES | -6.74% | -14.25% | -25.81% | 37.6% (0.12%) | +50.0% |
 | Deep Bench. (Test, OpenSWI) | [1.25, 3.0] + HES | +21.86% | -3.29% | -3.30% | 13.0% (0.13%) | +76.9% |
 | Sh. Multi-Struct. (Diag., OpenSWI) (All/Ret.) | r_0 ≥ 2.0 + HES | -4.48% / +4.73% | -12.15% / -2.54% | -22.86% / -13.93% | 42.9% (0.17%) | +44.2% |
 | Sh. Prior-Shift (Diag., OpenSWI) (All/Ret.) | r_0 ≥ 2.0 + HES | -39.07% / -35.74% | -39.34% / -34.66% | -40.48% / -35.80% | 73.0% (0.04%) | +11.3% |
@@ -41,4 +41,4 @@
 | Small step + smooth (0.005, 0.50) | +13.20% | +12.95% | +28.65% | 5.40% / 3.04% | 239.0% | 0.72× |
 | Small step + heavy (0.005, 2.00) | +10.00% | +9.55% | +25.05% | 6.07% / 2.98% | 41.5% | 0.60× |
 
-*Part A reports live end-to-end execution of swi_tta.adaptation.safe_tta.run_operational_protocol (validation-locked r_0 routing + unfrozen Holdout ES + converged full-kept disba rollback; every routed fraction cross-verified against operational_protocol_records.npz). Part C separates ΔRMSE without rollback (w/o RB) and with exact disba rollback (w/ RB); >10 km ΔSSE share = ΔSSE_{z>10} / ΔSSE_res exceeds 100% (e.g., 239.0%) when shallow layers (z ≤ 10 km) improve while z > 10 km degrades. Independent 6×6 Dunkin compound-matrix check on sample #9391: 132/132 periods solved, max |Δc| = 7.79e-07 km/s (0.000087% relative difference), confirming 0.65% vs 63.84% HO misfit.*
+*Synthetic changes use aligned zero-shot as baseline. Call savings use full-array HES as baseline (negative savings indicate extra calls). Part A reports execution of swi_tta.adaptation.safe_tta.run_operational_protocol (validation-locked r_0 routing + unfrozen Holdout ES + converged full-kept disba rollback; every routed fraction cross-verified against operational_protocol_records.npz). On the shallow test benchmark, protocol RMSE was 13.47% lower than full-array HES. The paired difference from aligned zero-shot was -11.55 percentage points (95% CI -11.96 to -11.17). The protocol used 472,195 calls versus 944,636 across the four checkpoints. Part C separates ΔRMSE without rollback (w/o RB) and with exact disba rollback (w/ RB); >10 km ΔSSE share = ΔSSE_{z>10} / ΔSSE_res exceeds 100% (e.g., 239.0%) when shallow layers (z ≤ 10 km) improve while z > 10 km degrades. Independent 6×6 Dunkin compound-matrix check on sample #9391: 132/132 periods solved, max |Δc| = 7.79e-07 km/s (0.000087% relative difference), confirming 0.65% vs 63.84% HO misfit.*

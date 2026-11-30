@@ -1,6 +1,6 @@
 # SWI-TTA User Guide
 
-This user guide documents the inputs, outputs, command-line options, Python API, and expected behavior of **SWI-TTA** (Python package `swi_tta`, v1.0.0), supporting *Noise-floor regimes and forward-solver pitfalls in test-time adaptation for deep surface-wave dispersion inversion* (*Computers & Geosciences*).
+This user guide documents the inputs, outputs, command-line options, Python API, and expected behavior of **SWI-TTA** (Python package `swi_tta`, v1.0.0), supporting *Selecting stations for test-time refinement in surface-wave dispersion inversion*.
 
 ---
 
@@ -164,6 +164,6 @@ vs_out, info = run_operational_protocol(
 ## 5. Expected Behavior and Troubleshooting
 
 1. **Exact Rollback Guarantees**: When `enable_exact_verification=True`, any routed station whose adapted profile yields an empty, incomplete, non-finite, or non-improving converged `disba` kept-period misfit automatically reverts to `vs_init_aligned` (`revert_reason` records `"final_incomplete_or_empty"` or `"final_not_improved"`).
-2. **Negative `disba` Call Savings on Strong-Shift Arrays**: When nearly all stations exceed the routing threshold (e.g., LongBeach Report, `98.1%` routed), the protocol executes `13` exact calls per routed station (`1` initial screen + `11` internal Holdout ES snapshots + `1` final full-kept verification) vs `11` for unrouted Holdout ES (`-16.1%` overhead). On near-floor regimes (e.g., CSRM Report, Deep Benchmark), routing skips `78%–87%` of stations and saves **`+50.0%` to `+77.2%`** of `disba` calls.
+2. **Solver calls depend on selection.** Full-array early stopping scores 11 snapshots at each station. The protocol also scores the initial screen and verifies selected updates on the kept periods. Compared with full-array stopping, it used 50.0% fewer calls on Shallow Benchmark and 76.9% fewer on Deep Benchmark. It used 12.1% more on LongBeach-Matched Shallow and 16.1% more on LongBeach Report.
 3. **Optional Depth Freezing**: Setting `enable_zres_freeze=True` with `freeze_depth_factor=1.0` strictly enforces `max_frozen_delta == 0.0` for `z > z_res`, but is **not recommended** as default due to Rayleigh kernel sensitivity extending across `(lambda_max/3, 2*lambda_max/3]`. If deep-tail regularization is desired, set `freeze_depth_factor=2.0`.
 4. **Slow `disba` Evaluation on Shallow Profiles**: Fine stepping (`dc = 2.5e-5 km/s`) is intentionally more expensive per station than `5e-3 km/s` to guarantee fundamental-mode tracking across LVZs. Increase `--workers` up to your physical CPU core count (capped internally at `20` with single-threaded BLAS/Numba workers to avoid oversubscription).

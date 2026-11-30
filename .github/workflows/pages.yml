@@ -36,7 +36,15 @@ jobs:
           cp figures/graphical_abstract.png _site/assets/figures/graphical_abstract.png
           cp figures/main/*.png _site/assets/figures/main/
           cp figures/supplementary/*.png _site/assets/figures/supplementary/
-          cp results_summary/operational_protocol_audit.json _site/assets/data/operational_protocol_audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          archive = Path("results_summary/operational_protocol_audit.json")
+          audit = json.loads(archive.read_text(), parse_constant=lambda _: None)
+          output = Path("_site/assets/data/operational_protocol_audit.json")
+          output.write_text(json.dumps(audit, allow_nan=False))
+          PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

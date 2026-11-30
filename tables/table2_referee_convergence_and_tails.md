@@ -1,4 +1,4 @@
-### Table 2. Exact disba Referee Step-Size Convergence Audit and Tail-Rate Revision
+### Table 1. Exact disba Referee Step-Size Convergence Audit and Tail-Rate Revision
 
 | Regime / Method | Step dc (km/s) | Old Tail (>20%) | New Tail (>20%) | Δ Tail (pp) | Old HO Med (%) | New HO Med (%) | Spearman ρ (All / ≤20%) |
 | --- | --- | --- | --- | --- | --- | --- | --- |

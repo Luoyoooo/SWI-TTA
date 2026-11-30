@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "SWI-TTA: Noise-Floor Regimes and Forward-Solver Auditing for Deep Surface-Wave Test-Time Adaptation"
+title: "SWI-TTA"
 message: "If you use SWI-TTA, its converged forward-solver diagnostics, or figure-reproduction scripts in your research, please cite the accompanying manuscript and software archive."
 type: software
 version: "1.0.0"
@@ -17,9 +17,8 @@ keywords:
 authors:
   - name: "SWI-TTA Authors"
 preferred-citation:
-  type: article
-  title: "Noise-floor regimes and forward-solver pitfalls in test-time adaptation for deep surface-wave dispersion inversion"
-  journal: "Computers & Geosciences"
+  type: unpublished
+  title: "Selecting stations for test-time refinement in surface-wave dispersion inversion"
   year: 2026
   authors:
     - name: "SWI-TTA Authors"

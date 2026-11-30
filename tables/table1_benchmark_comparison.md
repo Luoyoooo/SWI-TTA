@@ -1,4 +1,4 @@
-### Table 1. Synthetic Benchmark Accuracy and Field Held-Out Dispersion Performance
+### Table 2. Synthetic Benchmark Accuracy and Field Held-Out Dispersion Performance
 
 | Method | LB-Matched RMSE (Δ%) | Shallow Bench. RMSE (Δ%) | Deep Bench. RMSE (Δ%) | Shallow Tail (conv. dc) | LB Report HO (Tail) | CSRM Report HO (Tail) | LB Time (ms) |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -2,9 +2,9 @@
 
 <h1>SWI-TTA</h1>
 
-<h3>Noise-Floor Regimes and Forward-Solver Pitfalls in Test-Time Adaptation<br>for Deep Surface-Wave Dispersion Inversion</h3>
+<h3>Selecting stations for test-time refinement in surface-wave dispersion inversion</h3>
 
-<p><em>Computers &amp; Geosciences</em> (Submitted Manuscript &amp; Open-Source Diagnostic Suite)</p>
+<p>Companion software and reproducible benchmarks</p>
 
 <p>
   <a href="https://luoyoooo.github.io/SWI-TTA/"><strong>🌐 Project Page</strong></a> &nbsp;|&nbsp;
@@ -32,15 +32,11 @@
 
 ---
 
-## Overview & Key Findings
+## Station selection
 
-Pretrained neural surface-wave inversion models (such as **OpenSWI-Transformer** and **DispFormer**) invert dispersion curves orders of magnitude faster than classical global optimization, yet their predictions degrade under period-grid, sedimentary-prior, or lithospheric shifts. Across **10 TTA pipelines**, **2 Transformer backbones**, **6 synthetic domains**, and **2 field arrays** (LongBeach and CSRM), **SWI-TTA** establishes three governing diagnostic mechanisms:
+SWI-TTA tests whether to refine a pretrained shear-wave velocity profile at each station. It compares initial dispersion misfit with a calibrated domain noise floor, refines selected profiles with internal holdout early stopping, and checks the selected update with the converged `disba` solver. Evaluation periods are reserved before input alignment. The same stopping split, eleven snapshots and 50-step limit apply to the full-array comparator.
 
-- **Converged Forward-Solver Auditing Eliminates Artificial LVZ Tails**: Coarse phase-velocity stepping (`dc = 5.0e-3 km/s`) in `disba` skips Mode 0 onto Mode 1 on shallow profiles containing deep low-velocity zones (LVZs). Refining to **`dc = 2.5e-5 km/s`** (shallow) while keeping **`dc = 5.0e-3 km/s`** (deep) collapses artificial `>20%` held-out misfit tails (`Output-Space Refinement`: **9.35% → 1.36%**; `Gated Adapter + Output-Refined`: **8.30% → 0.01%**; representative `#9391`: **63.84% → 0.65%**, verified to `0.000087%` against an independent 6×6 Dunkin compound-matrix solver).
-- **Semi-Convergence Near the Observational Noise Floor**: Even under converged forward scoring, refining near or below the noise floor lowers held-out dispersion misfit while degrading $V_s$ accuracy (`+21.86%` RMSE degradation on Deep Benchmark; `+156.67%` median degradation in `[0, 1)` on Shallow Multi-Structure; controlled noise scan flips from `-9.56%` at `0.5×` to `+46.93%` at `4.0×`). Under strong prior shift, adaptation reduces $V_s$ RMSE by up to **`-57.79%`**.
-- **Regime-Aware Four-Step Operational Protocol**: Single-threshold Morozov discrepancy stopping fails simultaneous multi-domain validation (`0/4` passing across $\alpha \in \{1.0, 1.25, 1.5, 2.0\}$). Combining validation-locked operational $r_0 = m_0 / \hat{\sigma}_D$ screening (`r_0 >= 2.0` shallow; `1.25 <= r_0 <= 3.0` deep) with unfrozen internal 80/20 **Holdout ES** and exact converged `disba` rollback improves all **63 checkpoints across 14 cohorts** while saving up to **`77.2%`** of exact forward-solver calls (**`67.5%`** on CSRM Report).
-
----
+A lower dispersion misfit can accompany a larger velocity error. On one shallow profile, reducing the root-search step alone changed held-out misfit from 63.84% to 0.65%. The synthetic benchmarks below use converged forward scores and known velocities. The two field arrays support comparisons of dispersion fit, lateral consistency and solver calls.
 
 ## 30-Second Quick Start (Pure CPU)
 
@@ -93,18 +89,19 @@ See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for complete input/output schemas
 
 ---
 
-## Key Quantitative Benchmarks
+## Station selection versus full-array early stopping
 
-| Benchmark / Audit | Key Diagnostic Metric | Verified Result |
-| :--- | :--- | :--- |
-| **Shallow LVZ Audit (`disba` Step)** | `>20%` HO tail: `dc=5e-3` → `dc=2.5e-5` (`#9391`) | Out.-Space Ref.: **9.35% → 1.36%**; Gated Adp.+Out.: **8.30% → 0.01%** (**63.84% → 0.65%**) |
-| **LongBeach-Matched (Test)** | Resolvable-Depth $V_s$ RMSE (`Aligned ZS` → `Gated Adp.+Out.` / `Protocol`) | **0.1179 → 0.0498 km/s (-57.79%)** / **0.0588 km/s (-50.18%)** |
-| **Shallow Benchmark (Test)** | `50-Step` vs `4-Step Protocol` (All / Retrained-only) | **-6.74% / +5.87%** → **-25.81% / -13.88%** (`+50.0%` `disba` saved) |
-| **Deep Benchmark (Test)** | `50-Step` vs `4-Step Protocol` (All / Retrained-only) | **+21.86% / +24.05%** → **-3.30% / -3.83%** (`+76.9%` `disba` saved) |
-| **Cross-Backbone Diagnostics** | OpenSWI / DispFormer `4-Step Protocol` (Sh. Multi, Sh. Prior, Deep Lith.) | OpenSWI: **-22.86% / -40.48% / -3.63%**; DispFormer: **-15.49% / -17.48% / -5.45%** |
-| **Noise Amplitude Scan (`0.5×–4.0×`)** | $\hat{\sigma}_D / \sigma_{\text{GT}}$ tracking; `50-Step` vs `Holdout ES` | **0.929–0.953×**; `50-Step` **-9.56% → +46.93%**; `Holdout ES` **-15.04% → +12.51%** |
-| **LongBeach Report (3,705 sta.)** | `4-Step Protocol` HO median ($r_{\text{ref}}$ vs Fu et al., 2022) | **3.75% → 0.82%** (`0.00%` tail; $r_{\text{ref}}$ **0.551 → 0.713**; `98.1%` routed) |
-| **CSRM Report (8,842 grid pts)** | `4-Step Protocol` HO median ($r_{\text{ref}}$ vs Xiao et al., 2024) | **1.23% → 1.10%** ($r_{\text{ref}}$ **0.686 → 0.707**; `70.9%` zero-shot; **`+67.5%`** `disba` saved) |
+Synthetic percentages in the middle columns are changes in mean resolvable-depth velocity RMSE from the input-aligned zero-shot prediction (all OpenSWI checkpoints). The last column compares the protocol's solver calls directly with full-array early stopping.
+
+| Test set | Full-array early stopping | Station-selection protocol | Stations selected | Change in calls |
+|---|---:|---:|---:|---:|
+| Shallow Benchmark | −14.25% | −25.81% | 37.6% | −50.0% |
+| Deep Benchmark | −3.29% | −3.30% | 13.0% | −76.9% |
+| LongBeach-Matched Shallow | −50.51% | −50.18% | 94.5% | +12.1% |
+
+On Shallow Benchmark, mean RMSE was **13.47% lower than full-array early stopping**. The paired difference on the common zero-shot scale was −11.55 percentage points (95% CI −11.96 to −11.17). The three retrained seeds also favored the protocol (−13.88% versus −1.02% from zero-shot).
+
+On LongBeach Report, the protocol selected 98.1% of stations and used 16.1% more calls. Median held-out misfit fell from 3.75% to 0.82%. On CSRM Report, it selected 21.6% of grid points, used 67.5% fewer calls, and reduced median held-out misfit from 1.23% to 1.10%. Field reference models share dispersion picks with the inversions, so depth-slice correlations measure lateral consistency. [Full cohort results and call counts (Table S3)](tables/tableS3_protocol_and_retrained_audit.md).
 
 ---
 
@@ -146,7 +143,7 @@ SWI-TTA/
 ## Computer Code Availability
 
 - **Name of the code/library**: `SWI-TTA` (Python package: `swi_tta`, v1.0.0; MIT License)
-- **Contact**: Corresponding author (contact details to be finalized prior to publication; GitHub issue tracker at the link below)
+- **Software support**: [GitHub issues](https://github.com/Luoyoooo/SWI-TTA/issues).
 - **Hardware requirements**: Multi-core CPU with 4 GB RAM reproduces installation checks, the live shallow LVZ root-skipping demo (`< 1 s`), unit tests, tutorials, and all 15 figures and 7 tables in `< 30 s`; an NVIDIA GPU (`>= 8 GB` VRAM) is optional for full raw-archive neural adaptation.
 - **Program language & dependencies**: Python (`3.10–3.11`) with `numpy`, `scipy`, `torch`, `disba` (`>= 0.7.0`), `numba`, `matplotlib`, `pyyaml`, `pillow`, `requests`, `tqdm`, and `pytest` (pinned in `requirements-lock.txt` and `environment.yml`).
 - **Program size**: `0.56 MB` source/scripts/configs/docs/tutorials/website/tests; `14.76 MB` SHA-256-verified summary & per-station protocol archive (`results_summary/`, 11 files); `2.86 MB` split manifests/checksums (`data/`); `25.25 MB` pre-rendered figures and tables (`43.42 MB` total working tree).
@@ -159,13 +156,12 @@ SWI-TTA/
 If you use **SWI-TTA**, its converged `disba` auditing protocol, or benchmark splits in your research, please cite:
 
 ```bibtex
-@article{switta2026cg,
-  title   = {Noise-floor regimes and forward-solver pitfalls in test-time adaptation for deep surface-wave dispersion inversion},
+@unpublished{switta2026cg,
+  title   = {Selecting stations for test-time refinement in surface-wave dispersion inversion},
   author  = {{SWI-TTA Authors}},
-  journal = {Computers \& Geosciences},
   year    = {2026},
   url     = {https://github.com/Luoyoooo/SWI-TTA},
-  note    = {Software archive: SWI-TTA (v1.0.0)}
+  note    = {Manuscript and companion software SWI-TTA (v1.0.0)}
 }
 ```
 

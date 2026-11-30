@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "n_tables": 7,
-  "total_size_bytes": 49107,
+  "total_size_bytes": 49882,
   "tables": {
     "table1_benchmark_comparison": {
       "md": {
         "relative_path": "table1_benchmark_comparison.md",
         "size_bytes": 2182,
-        "sha256": "6e812ffa753fe021b86905d5f4e6f9f374793822e9a14a8d035a0731b93927d9"
+        "sha256": "3ab56158d7ebea5340d2b5ebfd09f68239f08108019e49c5ee2127ffe8476d0b"
       },
       "tex": {
         "relative_path": "table1_benchmark_comparison.tex",
@@ -19,7 +19,7 @@
       "md": {
         "relative_path": "table2_referee_convergence_and_tails.md",
         "size_bytes": 1959,
-        "sha256": "73d386daf0619f442cd4a60cfad4ce0fabfa786e67a8a9094c2a64d46889c1c1"
+        "sha256": "d0779c7a2cca4e7fea0a8599a39fc1f20a6e625cd4d81de6752a8646c598df9f"
       },
       "tex": {
         "relative_path": "table2_referee_convergence_and_tails.tex",
@@ -78,13 +78,13 @@
     "tableS3_protocol_and_retrained_audit": {
       "md": {
         "relative_path": "tableS3_protocol_and_retrained_audit.md",
-        "size_bytes": 4712,
-        "sha256": "4ed94da57c09fdd901d1e492dabe7e7665da1e56d7bfe00f8653d936b87310cb"
+        "size_bytes": 5107,
+        "sha256": "6c71afaafe3fab803588a46cd9f865a08aef65fe0410ec94ff21ff977a6c77bc"
       },
       "tex": {
         "relative_path": "tableS3_protocol_and_retrained_audit.tex",
-        "size_bytes": 6396,
-        "sha256": "7bd302979e1fc389527dbf0cea284675eb13edeb0f98f788dd135ce5ca03d70e"
+        "size_bytes": 6776,
+        "sha256": "21bd5d3ea47bf67b736edfa1e941dbc6d5341491796eee6bc24fa3fd803a543f"
       }
     }
   }

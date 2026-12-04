@@ -653,25 +653,28 @@ z
     </g>
    </g>
    <g id="text_7">
-    <!-- Bin by $r_0 = m_0/\hat{\sigma}_D$ -->
-    <g style="fill: #334155" transform="translate(393.772913 132.927399)">
+    <!-- Bin by $r_0$ (or $r_0^{\mathrm{GT}}$) -->
+    <g style="fill: #334155" transform="translate(394.072913 132.957399)">
      <text>
-      <tspan x="0" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">B</tspan>
-      <tspan x="4.001953" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">i</tspan>
-      <tspan x="5.334961" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">n</tspan>
-      <tspan x="8.671875" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
-      <tspan x="10.338867" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">b</tspan>
-      <tspan x="13.675781" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">y</tspan>
-      <tspan x="16.675781" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
-      <tspan x="23.831738" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">=</tspan>
-      <tspan x="35.824609" y="-0.25" style="font-size: 6px; font-family: 'Arial'; fill: #334155">/</tspan>
-      <tspan x="39.333643" y="-0.6875" style="font-size: 6px; font-family: 'Arial'; fill: #334155">̂</tspan>
-      <tspan x="18.342773" y="-0.25" style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #334155">r</tspan>
-      <tspan x="28.335254" y="-0.25" style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #334155">m</tspan>
-      <tspan x="37.491602" y="-0.25" style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #334155">σ</tspan>
-      <tspan x="20.34082" y="0.682812" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">0</tspan>
-      <tspan x="33.333301" y="0.682812" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">0</tspan>
-      <tspan x="41.16418" y="0.696875" style="font-style: italic; font-size: 4.2px; font-family: 'Arial'; fill: #334155">D</tspan>
+      <tspan x="0" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">B</tspan>
+      <tspan x="4.001953" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">i</tspan>
+      <tspan x="5.334961" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">n</tspan>
+      <tspan x="8.671875" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
+      <tspan x="10.338867" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">b</tspan>
+      <tspan x="13.675781" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">y</tspan>
+      <tspan x="16.675781" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
+      <tspan x="22.832129" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
+      <tspan x="24.499121" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">(</tspan>
+      <tspan x="26.497168" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">o</tspan>
+      <tspan x="29.834082" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">r</tspan>
+      <tspan x="31.832129" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155"> </tspan>
+      <tspan x="41.749928" y="-0.395313" style="font-size: 6px; font-family: 'Arial'; fill: #334155">)</tspan>
+      <tspan x="18.342773" y="-0.395313" style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #334155">r</tspan>
+      <tspan x="33.499121" y="-0.395313" style="font-style: italic; font-size: 6px; font-family: 'Arial'; fill: #334155">r</tspan>
+      <tspan x="20.34082" y="0.5375" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">0</tspan>
+      <tspan x="35.497168" y="1.635937" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">0</tspan>
+      <tspan x="35.762038" y="-2.9375" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">G</tspan>
+      <tspan x="39.028932" y="-2.9375" style="font-size: 4.2px; font-family: 'Arial'; fill: #334155">T</tspan>
      </text>
     </g>
     <!-- Resolvable $V_s$ RMSE -->

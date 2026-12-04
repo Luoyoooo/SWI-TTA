@@ -2,7 +2,7 @@
 
 <h1>SWI-TTA</h1>
 
-<h3>Selecting stations for test-time refinement in surface-wave dispersion inversion</h3>
+<h3>Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion</h3>
 
 <p>Companion software and reproducible benchmarks</p>
 
@@ -32,11 +32,11 @@
 
 ---
 
-## Station selection
+## Diagnostic findings and selective refinement
 
-SWI-TTA tests whether to refine a pretrained shear-wave velocity profile at each station. It compares initial dispersion misfit with a calibrated domain noise floor, refines selected profiles with internal holdout early stopping, and checks the selected update with the converged `disba` solver. Evaluation periods are reserved before input alignment. The same stopping split, eleven snapshots and 50-step limit apply to the full-array comparator.
+Lowering held-out Rayleigh-wave dispersion misfit does not reliably indicate improved shear-wave velocity ($V_s$) recovery without ground truth. Two distinct mechanisms drive this decoupling: coarse root search in `disba` can skip Mode 0 in shallow low-velocity zones (reducing one representative profile's held-out misfit from 63.84% to 0.65% by step refinement alone), and even with converged forward scoring, per-station refinement near the observational noise floor can lower held-out misfit while increasing $V_s$ error and collapsing cross-station rank correlation. Common safeguards, including discrepancy stopping, freezing below one-third maximum wavelength, and correlation with co-derived tomographic references, can fail to prevent or detect velocity degradation.
 
-A lower dispersion misfit can accompany a larger velocity error. On one shallow profile, reducing the root-search step alone changed held-out misfit from 63.84% to 0.65%. The synthetic benchmarks below use converged forward scores and known velocities. The two field arrays support comparisons of dispersion fit, lateral consistency and solver calls.
+**SWI-TTA** translates these diagnostics into an open-source four-step workflow: it reserves evaluation periods before input alignment, verifies converged `disba` root search, screens stations by initial misfit relative to a calibrated domain noise floor, applies unfrozen internal holdout early stopping, and rolls back updates failing exact verification. The same stopping split, eleven snapshots, and 50-step limit apply to the full-array comparator.
 
 ## 30-Second Quick Start (Pure CPU)
 
@@ -157,7 +157,7 @@ If you use **SWI-TTA**, its converged `disba` auditing protocol, or benchmark sp
 
 ```bibtex
 @unpublished{switta2026cg,
-  title   = {Selecting stations for test-time refinement in surface-wave dispersion inversion},
+  title   = {Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion},
   author  = {{SWI-TTA Authors}},
   year    = {2026},
   url     = {https://github.com/Luoyoooo/SWI-TTA},

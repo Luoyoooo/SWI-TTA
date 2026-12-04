@@ -3072,87 +3072,87 @@ L 215.314322 537.922683
    </g>
    <g id="legend_1">
     <g id="patch_114">
-     <path d="M 41.340466 405.897288 
-L 167.682513 405.897288 
-Q 168.862513 405.897288 168.862513 404.717288 
-L 168.862513 371.348755 
-Q 168.862513 370.168755 167.682513 370.168755 
-L 41.340466 370.168755 
-Q 40.160466 370.168755 40.160466 371.348755 
-L 40.160466 404.717288 
-Q 40.160466 405.897288 41.340466 405.897288 
+     <path d="M 41.130466 403.933755 
+L 170.724091 403.933755 
+Q 171.844091 403.933755 171.844091 402.813755 
+L 171.844091 371.138755 
+Q 171.844091 370.018755 170.724091 370.018755 
+L 41.130466 370.018755 
+Q 40.010466 370.018755 40.010466 371.138755 
+L 40.010466 402.813755 
+Q 40.010466 403.933755 41.130466 403.933755 
 z
 " style="fill: #ffffff; opacity: 0.94; stroke: #cccccc; stroke-linejoin: miter"/>
     </g>
     <g id="patch_115">
-     <path d="M 42.520466 376.827458 
-L 49.010466 376.827458 
-L 49.010466 372.697458 
-L 42.520466 372.697458 
+     <path d="M 42.250466 376.33888 
+L 48.410466 376.33888 
+L 48.410466 372.41888 
+L 42.250466 372.41888 
 z
 " style="fill: #fff3cd; opacity: 0.55; stroke: #fff3cd; stroke-linejoin: miter"/>
     </g>
     <g id="text_82">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="53.730466" y="376.827458" transform="rotate(-0 53.730466 376.827458)">10–14 s bump</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="52.890466" y="376.33888" transform="rotate(-0 52.890466 376.33888)">10–14 s bump</text>
     </g>
     <g id="line2d_229">
      <g>
-      <use xlink:href="#mf2da0e9b37" x="45.765466" y="383.249469" style="fill: #1a1a1a; stroke: #1a1a1a"/>
+      <use xlink:href="#mf2da0e9b37" x="45.330466" y="382.434348" style="fill: #1a1a1a; stroke: #1a1a1a"/>
      </g>
     </g>
     <g id="text_83">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="53.730466" y="385.314469" transform="rotate(-0 53.730466 385.314469)">Ph. (kept)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="52.890466" y="384.394348" transform="rotate(-0 52.890466 384.394348)">Ph. (kept)</text>
     </g>
     <g id="line2d_230">
      <g>
-      <use xlink:href="#mccc3dc8f33" x="45.765466" y="391.739938" style="fill: #ffffff; stroke: #1a1a1a; stroke-width: 0.9; stroke-linejoin: miter"/>
+      <use xlink:href="#mccc3dc8f33" x="45.330466" y="390.493098" style="fill: #ffffff; stroke: #1a1a1a; stroke-width: 0.9; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_84">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="53.730466" y="393.804938" transform="rotate(-0 53.730466 393.804938)">Ph. (HO)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="52.890466" y="392.453098" transform="rotate(-0 52.890466 392.453098)">Ph. (HO)</text>
     </g>
     <g id="line2d_231">
      <g>
-      <use xlink:href="#m85a492c638" x="45.765466" y="400.227065" style="fill: #555555; stroke: #555555; stroke-linejoin: miter"/>
+      <use xlink:href="#m85a492c638" x="45.330466" y="398.548676" style="fill: #555555; stroke: #555555; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_85">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="53.730466" y="402.292065" transform="rotate(-0 53.730466 402.292065)">Gp. (kept)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="52.890466" y="400.508676" transform="rotate(-0 52.890466 400.508676)">Gp. (kept)</text>
     </g>
     <g id="line2d_232">
      <g>
-      <use xlink:href="#mee3a9c4008" x="96.725794" y="374.762458" style="fill: #ffffff; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+      <use xlink:href="#mee3a9c4008" x="93.419591" y="374.37888" style="fill: #ffffff; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_86">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="104.690794" y="376.827458" transform="rotate(-0 104.690794 376.827458)">Gp. (HO)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="100.979591" y="376.33888" transform="rotate(-0 100.979591 376.33888)">Gp. (HO)</text>
     </g>
     <g id="line2d_233">
-     <path d="M 93.480794 383.249585 
-L 96.725794 383.249585 
-L 99.970794 383.249585 
+     <path d="M 90.339591 382.43763 
+L 93.419591 382.43763 
+L 96.499591 382.43763 
 " style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 1.35"/>
     </g>
     <g id="text_87">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="104.690794" y="385.314585" transform="rotate(-0 104.690794 385.314585)">Aligned ZS (2.02%)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="100.979591" y="384.39763" transform="rotate(-0 100.979591 384.39763)">Aligned ZS (HO 2.02%)</text>
     </g>
     <g id="line2d_234">
-     <path d="M 93.480794 391.740053 
-L 96.725794 391.740053 
-L 99.970794 391.740053 
+     <path d="M 90.339591 390.49638 
+L 93.419591 390.49638 
+L 96.499591 390.49638 
 " style="fill: none; stroke-dasharray: 8.64,2.16,1.35,2.16; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 1.35"/>
     </g>
     <g id="text_88">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="104.690794" y="393.805053" transform="rotate(-0 104.690794 393.805053)">Low-DOF Adp. (0.68%)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="100.979591" y="392.45638" transform="rotate(-0 100.979591 392.45638)">Low-DOF Adp. (HO 0.68%)</text>
     </g>
     <g id="line2d_235">
-     <path d="M 93.480794 400.230522 
-L 96.725794 400.230522 
-L 99.970794 400.230522 
+     <path d="M 90.339591 398.55513 
+L 93.419591 398.55513 
+L 96.499591 398.55513 
 " style="fill: none; stroke: #0072b2; stroke-width: 1.35; stroke-linecap: square"/>
     </g>
     <g id="text_89">
-     <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="104.690794" y="402.295522" transform="rotate(-0 104.690794 402.295522)">Adp.+Out.-Ref. (0.82%)</text>
+     <text style="font-size: 5.6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="100.979591" y="400.51513" transform="rotate(-0 100.979591 400.51513)">Adp.+Out.-Ref. (HO 0.82%)</text>
     </g>
    </g>
   </g>
@@ -3775,6 +3775,40 @@ L 423.616162 537.922683
     <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #8c3800" transform="translate(403.554318 402.854383)">zone</text>
    </g>
    <g id="text_104">
+    <g id="patch_120">
+     <path d="M 269.413689 466.08741 
+L 317.294033 466.08741 
+Q 318.592033 466.08741 318.592033 464.78941 
+L 318.592033 445.524873 
+Q 318.592033 444.226873 317.294033 444.226873 
+L 269.413689 444.226873 
+Q 268.115689 444.226873 268.115689 445.524873 
+L 268.115689 464.78941 
+Q 268.115689 466.08741 269.413689 466.08741 
+z
+" style="fill: #f2f6fa; opacity: 0.95; stroke: #1f5a8a; stroke-width: 0.65; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1f5a8a" transform="translate(269.413689 450.262447)">SWI-TTA (official):</text>
+    <!-- $r_0 = 1.19 &lt; 1.25$ -->
+    <g style="fill: #1f5a8a" transform="translate(269.413689 456.683997)">
+     <text>
+      <tspan x="0" y="-0.765625" style="font-style: italic; font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">r</tspan>
+      <tspan x="1.961624" y="0.148438" style="font-size: 4.13px; font-family: 'Arial'; fill: #1f5a8a">0</tspan>
+      <tspan x="5.38862" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">=</tspan>
+      <tspan x="9.81004" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">1</tspan>
+      <tspan x="13.086133" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">.</tspan>
+      <tspan x="14.722745" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">1</tspan>
+      <tspan x="17.998837" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">9</tspan>
+      <tspan x="22.256317" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">&lt;</tspan>
+      <tspan x="26.677737" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">1</tspan>
+      <tspan x="29.95383" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">.</tspan>
+      <tspan x="31.590442" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">2</tspan>
+      <tspan x="34.866534" y="-0.765625" style="font-size: 5.9px; font-family: 'Arial'; fill: #1f5a8a">5</tspan>
+     </text>
+    </g>
+    <text style="font-size: 5.9px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1f5a8a" transform="translate(269.413689 463.105433)">retains Aligned ZS</text>
+   </g>
+   <g id="text_105">
     <!-- (f) Station #10067: 1D $V_s(z)$ (Tibetan Plateau) -->
     <g transform="translate(261.480374 359.494472)">
      <text>
@@ -3828,7 +3862,7 @@ L 423.616162 537.922683
     </g>
    </g>
    <g id="legend_2">
-    <g id="patch_120">
+    <g id="patch_121">
      <path d="M 267.398586 534.772683 
 L 355.616305 534.772683 
 Q 356.876305 534.772683 356.876305 533.512683 
@@ -3847,7 +3881,7 @@ L 272.753586 501.527263
 L 276.848586 501.527263 
 " style="fill: none; stroke: #d55e00; stroke-width: 1.7; stroke-linecap: square"/>
     </g>
-    <g id="text_105">
+    <g id="text_106">
      <text style="font-size: 6.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.888586" y="503.732263" transform="rotate(-0 281.888586 503.732263)">Reference Model (CSRM)</text>
     </g>
     <g id="line2d_263">
@@ -3856,7 +3890,7 @@ L 272.753586 510.589789
 L 276.848586 510.589789 
 " style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #1a1a1a; stroke-width: 1.35"/>
     </g>
-    <g id="text_106">
+    <g id="text_107">
      <text style="font-size: 6.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.888586" y="512.794789" transform="rotate(-0 281.888586 512.794789)">Aligned ZS</text>
     </g>
     <g id="line2d_264">
@@ -3865,7 +3899,7 @@ L 272.753586 519.655882
 L 276.848586 519.655882 
 " style="fill: none; stroke-dasharray: 8.64,2.16,1.35,2.16; stroke-dashoffset: 0; stroke: #009e73; stroke-width: 1.35"/>
     </g>
-    <g id="text_107">
+    <g id="text_108">
      <text style="font-size: 6.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.888586" y="521.860882" transform="rotate(-0 281.888586 521.860882)">Low-DOF Adp.</text>
     </g>
     <g id="line2d_265">
@@ -3874,7 +3908,7 @@ L 272.753586 528.721853
 L 276.848586 528.721853 
 " style="fill: none; stroke: #0072b2; stroke-width: 1.35; stroke-linecap: square"/>
     </g>
-    <g id="text_108">
+    <g id="text_109">
      <text style="font-size: 6.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.888586" y="530.926853" transform="rotate(-0 281.888586 530.926853)">Adp.+Out.-Ref.</text>
     </g>
    </g>

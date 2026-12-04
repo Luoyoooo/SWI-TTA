@@ -32,17 +32,17 @@ def _load_json(summary_dir: str, filename: str) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Figure S1: Iteration Curves, Optimal-Step Lag, Overfit & Spearman Audit
+# Figure S3: Iteration Curves, Optimal-Step Lag, Overfit & Spearman Audit
 # ---------------------------------------------------------------------------
 
 
-def make_figS01_iteration_curves_and_lag(
+def make_figS03_iteration_curves_and_lag(
     summary_dir: str,
     out_stem: str,
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure S1: median iteration trajectories, step lag, and Spearman audit."""
+    """Generate Figure S3: iteration trajectories, step lag, and Spearman audit."""
     apply_cg_style()
     bo = _load_json(summary_dir, "benchmark_overview.json")
 
@@ -52,10 +52,11 @@ def make_figS01_iteration_curves_and_lag(
         ("deep_benchmark", "(c) Deep Benchmark"),
     ]
 
-    fig, axes = plt.subplots(2, 3, figsize=(DOUBLE_COL_IN, mm_to_in(136.0)))
-    plt.subplots_adjust(wspace=0.40, hspace=0.50, left=0.09, right=0.925, top=0.93, bottom=0.19)
+    fig, axes = plt.subplots(2, 3, figsize=(DOUBLE_COL_IN, mm_to_in(142.0)))
+    plt.subplots_adjust(wspace=0.40, hspace=0.50, left=0.09, right=0.925, top=0.875, bottom=0.18)
 
-    # Top row: Median iteration trajectories (RMSE left axis, HO misfit right axis)
+    top_handles = None
+    # Top row: Mean Vs RMSE (left axis) & median HO misfit (right axis) trajectories
     for col, (dk, title) in enumerate(ds_specs):
         ax = axes[0, col]
         ax_r = ax.twinx()
@@ -74,6 +75,8 @@ def make_figS01_iteration_curves_and_lag(
         l2, = ax.plot(steps, rmse_adp, "--s", color=PALETTE["teal"], ms=2.8, lw=1.2, label="Low-DOF Adp.: RMSE")
         l3, = ax_r.plot(steps, ho_out, "-.^", color=PALETTE["blue"], ms=2.8, lw=1.2, label="Out.-Space Ref.: HO (%)")
         l4, = ax_r.plot(steps, ho_adp, ":d", color=PALETTE["sky"], ms=2.6, lw=1.1, label="Low-DOF Adp.: HO (%)")
+        if col == 0:
+            top_handles = [l1, l2, l3, l4]
 
         b_rmse = int(c_out["best_step_vs_rmse_res"])
         b_ho = int(c_out["best_step_ho_misfit"])
@@ -97,23 +100,25 @@ def make_figS01_iteration_curves_and_lag(
         ax.set_title(title, fontsize=8.0, fontweight="bold")
         ax.set_xlabel("Adaptation Step", fontsize=7.6)
         if col == 0:
-            ax.set_ylabel("Median $V_s$ RMSE (km/s)", fontsize=7.6, color=PALETTE["vermillion"])
+            ax.set_ylabel("Mean $V_s$ RMSE (km/s)", fontsize=7.6, color=PALETTE["vermillion"])
         if col == 2:
             ax_r.set_ylabel("Median HO Misfit (%)", fontsize=7.6, color=PALETTE["blue"])
         ax.tick_params(axis="x", labelsize=6.8)
         ax.tick_params(axis="y", labelcolor=PALETTE["vermillion"], labelsize=6.8)
         ax_r.tick_params(axis="y", labelcolor=PALETTE["blue"], labelsize=6.8)
 
-        if col == 0:
-            ax.legend(
-                [l1, l2, l3, l4],
-                [l.get_label() for l in (l1, l2, l3, l4)],
-                loc="center right",
-                bbox_to_anchor=(0.98, 0.50),
-                fontsize=6.0,
-                framealpha=0.92,
-                handlelength=1.2,
-            )
+    if top_handles is not None:
+        fig.legend(
+            top_handles,
+            [h.get_label() for h in top_handles],
+            loc="upper center",
+            ncol=4,
+            bbox_to_anchor=(0.51, 0.992),
+            fontsize=6.4,
+            columnspacing=0.9,
+            handlelength=1.4,
+            framealpha=0.95,
+        )
 
     # Bottom row: Spearman rho (all vs tail-excluded at converged dc) — single-line rotated ticks
     key_methods = [
@@ -158,24 +163,24 @@ def make_figS01_iteration_curves_and_lag(
         ax.set_ylim(0.0, 1.24)
         ax.set_title(f"({chr(100 + col)}) HO–RMSE Correlation", fontsize=8.0, fontweight="bold")
         if col == 0:
-            ax.set_ylabel("Spearman ρ (HO vs $V_s$ RMSE)", fontsize=7.4)
+            ax.set_ylabel("Spearman $r_s$ (HO vs $V_s$ RMSE)", fontsize=7.4)
             ax.legend(loc="upper right", bbox_to_anchor=(0.99, 0.72), fontsize=6.1)
 
     return save_figure(fig, out_stem, formats=formats, dpi=dpi)
 
 
 # ---------------------------------------------------------------------------
-# Figure S2: Six Typical Shallow LVZ Counterfactual Examples
+# Figure S1: Six Typical Shallow LVZ Counterfactual Examples
 # ---------------------------------------------------------------------------
 
 
-def make_figS02_lvz_counterfactual_examples(
+def make_figS01_lvz_counterfactual_examples(
     summary_dir: str,
     out_stem: str,
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure S2: 6 shallow LVZ examples (1D Vs profiles + Mode 0/1 curves)."""
+    """Generate Figure S1: 6 shallow LVZ examples (1D Vs profiles + Mode 0/1 curves)."""
     apply_cg_style()
     rs = _load_json(summary_dir, "root_skipping_diagnostics.json")
     depth_km = np.asarray(rs["typical_lvz_depth_km"], dtype=float)
@@ -261,17 +266,17 @@ def make_figS02_lvz_counterfactual_examples(
 
 
 # ---------------------------------------------------------------------------
-# Figure S3: Default vs Converged dc Held-Out Misfit Scatter
+# Figure S2: Default vs Converged dc Held-Out Misfit Scatter
 # ---------------------------------------------------------------------------
 
 
-def make_figS03_old_vs_new_dc_scatter(
+def make_figS02_old_vs_new_dc_scatter(
     summary_dir: str,
     out_stem: str,
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure S3: log-log scatter of default vs converged dc held-out misfit."""
+    """Generate Figure S2: log-log scatter of default vs converged dc held-out misfit."""
     apply_cg_style()
     rs = _load_json(summary_dir, "root_skipping_diagnostics.json")
     sc = np.load(os.path.join(summary_dir, rs["scatter_npz_file"]))
@@ -470,8 +475,11 @@ def make_figS05_field_spatial_misfit_and_data(
     xy_cs = z_cs["coords_report"]
     ok = np.isfinite(d_cs)
     sc = ax.scatter(xy_cs[ok, 0], xy_cs[ok, 1], c=d_cs[ok], s=1.5, cmap="RdBu_r", vmin=-4.0, vmax=4.0, linewidths=0, rasterized=True)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlim(xy_cs[:, 0].min() - 1.5, xy_cs[:, 0].max() + 1.5)
+    ax.set_ylim(xy_cs[:, 1].min() - 1.5, xy_cs[:, 1].max() + 1.5)
     ax.grid(False)
-    cb = fig.colorbar(sc, ax=ax, fraction=0.048, pad=0.03)
+    cb = fig.colorbar(sc, ax=ax, shrink=0.56, fraction=0.048, pad=0.03)
     cb.ax.tick_params(labelsize=6.2)
     cb.set_label("ΔHO (pp)", fontsize=6.4, labelpad=1.5)
     ax.set_xlabel("Lon (°E)", fontsize=7.0)
@@ -602,9 +610,9 @@ def generate_all_supp_figures(
     supp_dir = os.path.join(figures_dir, "supplementary")
     os.makedirs(supp_dir, exist_ok=True)
     builders = [
-        ("figS01_iteration_curves_and_lag", make_figS01_iteration_curves_and_lag),
-        ("figS02_lvz_counterfactual_examples", make_figS02_lvz_counterfactual_examples),
-        ("figS03_old_vs_new_dc_scatter", make_figS03_old_vs_new_dc_scatter),
+        ("figS01_lvz_counterfactual_examples", make_figS01_lvz_counterfactual_examples),
+        ("figS02_old_vs_new_dc_scatter", make_figS02_old_vs_new_dc_scatter),
+        ("figS03_iteration_curves_and_lag", make_figS03_iteration_curves_and_lag),
         ("figS04_safe_tta_alpha_sensitivity", make_figS04_safe_tta_alpha_sensitivity),
         ("figS05_field_spatial_misfit_and_data", make_figS05_field_spatial_misfit_and_data),
     ]

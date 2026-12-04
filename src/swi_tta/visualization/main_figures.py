@@ -398,7 +398,7 @@ def make_fig01_workflow_and_protocol(
     ax_a.text(
         x4 + cw / 2,
         by + 3.6,
-        r"Bin by $r_0 = m_0/\hat{\sigma}_D$" + "\n" + r"Resolvable $V_s$ RMSE",
+        r"Bin by $r_0$ (or $r_0^{\mathrm{GT}}$)" + "\n" + r"Resolvable $V_s$ RMSE",
         ha="center",
         va="center",
         fontsize=6.0,
@@ -814,17 +814,17 @@ def make_graphical_abstract(
 
 
 # ---------------------------------------------------------------------------
-# Figure 2: Three-Benchmark Performance Overview (RMSE vs Field Held-Out Misfit)
+# Figure 3: Three-Benchmark Performance Overview (RMSE vs Field Held-Out Misfit)
 # ---------------------------------------------------------------------------
 
 
-def make_fig02_benchmark_overview(
+def make_fig03_benchmark_overview(
     summary_dir: str,
     out_stem: str,
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure 2: same-dataset synthetic RMSE vs HO misfit (a-c) and field HO misfit (d-e)."""
+    """Generate Figure 3: same-dataset synthetic RMSE vs HO misfit (a-c) and field HO misfit (d-e)."""
     apply_cg_style()
     bo = _load_json(summary_dir, "benchmark_overview.json")
     rs = _load_json(summary_dir, "root_skipping_diagnostics.json")
@@ -933,7 +933,7 @@ def make_fig02_benchmark_overview(
         )
     handles.append(
         Line2D([0], [0], marker="v", color="none", markerfacecolor="white", markeredgecolor="#8C8C8C",
-               markeredgewidth=0.9, markersize=5.0, label="Other Raw TTA (3 variants)")
+               markeredgewidth=0.9, markersize=5.0, label="Other Raw TTA (4 variants)")
     )
     handles.append(
         Line2D([0], [0], color=PALETTE["mid_gray"], lw=1.0, ls=":", label=r"True noise floor ($\sigma_{\mathrm{GT}}$)")
@@ -1001,17 +1001,17 @@ def make_fig02_benchmark_overview(
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: disba Root-Skipping Pitfall, Convergence Audit & Tail Collapse
+# Figure 2: disba Root-Skipping Pitfall, Convergence Audit & Tail Collapse
 # ---------------------------------------------------------------------------
 
 
-def make_fig03_disba_root_skipping(
+def make_fig02_disba_root_skipping(
     summary_dir: str,
     out_stem: str,
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure 3: disba root-skipping counterfactual, convergence, and tail drop."""
+    """Generate Figure 2: disba root-skipping counterfactual, convergence, and tail drop."""
     apply_cg_style()
     rs = _load_json(summary_dir, "root_skipping_diagnostics.json")
     cf = rs["counterfactual_interventions"]
@@ -1072,19 +1072,22 @@ def make_fig03_disba_root_skipping(
     c_m0_new = np.asarray([np.nan if v is None else float(v) for v in ex0["curves"].get("orig_mode0_dc2p5e5", ex0["curves"]["orig_mode0_dc0002"])], dtype=float)
     c_m1_old = np.asarray([np.nan if v is None else float(v) for v in ex0["curves"]["orig_mode1_dc005"]], dtype=float)
 
-    ax.plot(T[~is_ho], obs[~is_ho], "o", color="#222222", ms=3.0, label="Obs. (kept)", zorder=5)
-    ax.plot(T[is_ho], obs[is_ho], "D", mfc="white", mec="#222222", ms=3.5, mew=0.85, label="Obs. (held-out)", zorder=6)
+    ax.plot(T[~is_ho], obs[~is_ho], "o", color="#222222", ms=2.4, label="Obs. (kept)", zorder=5)
+    ax.plot(T[is_ho], obs[is_ho], "D", mfc="white", mec="#222222", ms=3.0, mew=0.80, label="Obs. (held-out)", zorder=6)
     ax.plot(
         T, c_m0_old, "-", color=PALETTE["vermillion"], lw=1.4,
         label=r"Mode 0 ($\Delta c=5\times 10^{-3}\!\to\!$Mode 1)",
+        zorder=4,
     )
     ax.plot(
-        T, c_m0_new, "--", color=PALETTE["teal"], lw=1.4,
+        T, c_m0_new, "--", color=PALETTE["teal"], lw=1.9,
         label=r"Mode 0 ($\Delta c=2.5\times 10^{-5}$, 0.65%)",
+        zorder=7,
     )
     ax.plot(
         T, c_m1_old, ":", color=PALETTE["purple"], lw=1.2,
         label=r"Mode 1 ($\Delta c=5\times 10^{-3}\!\to\!$Mode 2)",
+        zorder=4,
     )
     ax.set_ylim(0.74, 2.55)
     ax.set_xlabel("Period (s)", fontsize=7.6)
@@ -1131,7 +1134,7 @@ def make_fig03_disba_root_skipping(
         edgecolors="#111111",
         lw=0.6,
         zorder=6,
-        label=r"Shallow ($\Delta c=2.5\times 10^{-5}$, " + f"{sh_sel_t:.1f} ms)",
+        label=r"Shallow conv. ($\Delta c=2.5\times 10^{-5}$, " + f"{sh_sel_t:.1f} ms)",
     )
     ax.scatter(
         [5e-3],
@@ -1142,7 +1145,7 @@ def make_fig03_disba_root_skipping(
         edgecolors="#111111",
         lw=0.6,
         zorder=6,
-        label=r"Deep ($\Delta c=5.0\times 10^{-3}$, " + f"{dp_sel_t:.1f} ms)",
+        label=r"Deep conv. ($\Delta c=5.0\times 10^{-3}$, " + f"{dp_sel_t:.1f} ms)",
     )
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -1151,7 +1154,7 @@ def make_fig03_disba_root_skipping(
     ax.set_xlabel(r"disba Step $\Delta c$ (km/s, finer $\rightarrow$)", fontsize=7.6)
     ax.set_ylabel("Median Forward Time (ms / station)", fontsize=7.6)
     ax.tick_params(labelsize=7.0)
-    ax.set_title("(c) Per-Regime Convergence & Compute Cost", fontsize=8.0, fontweight="bold")
+    ax.set_title("(c) Single-Forward Runtime vs. Search Step", fontsize=8.0, fontweight="bold")
     ax.legend(loc="upper left", fontsize=6.2, framealpha=0.95, handlelength=1.3)
 
     # Panel (d): Shallow Benchmark Tail Failure Rate Collapse (>20% HO Misfit)
@@ -1749,7 +1752,7 @@ def make_fig08_longbeach_slices(
                 rasterized=True,
             )
             if r == 0:
-                ax.scatter([st0_xy[0], st1_xy[0]], [st0_xy[1], st1_xy[1]], marker="*", s=34, color="#111111", edgecolors="white", lw=0.5, zorder=6)
+                ax.scatter([st1_xy[0]], [st1_xy[1]], marker="*", s=36, color="#111111", edgecolors="white", lw=0.5, zorder=6)
             ax.plot(
                 [coords[:, 0].min(), coords[:, 0].max(), coords[:, 0].max(), coords[:, 0].min(), coords[:, 0].min()],
                 [coords[:, 1].min(), coords[:, 1].min(), coords[:, 1].max(), coords[:, 1].max(), coords[:, 1].min()],
@@ -1903,7 +1906,7 @@ def make_fig09_csrm_slices_and_station(
         ho_p = float(z[f"station_1__ho_pct_{mk}"][0])
         ok_p = np.isfinite(fp) & (fp > 0)
         ok_g = np.isfinite(fg) & (fg > 0)
-        ax_d.plot(T[ok_p], fp[ok_p], ls=ls, color=col, lw=1.35, label=f"{lbl} ({ho_p:.2f}%)")
+        ax_d.plot(T[ok_p], fp[ok_p], ls=ls, color=col, lw=1.35, label=f"{lbl} (HO {ho_p:.2f}%)")
         ax_d.plot(T[ok_g], fg[ok_g], ls=ls, color=col, lw=1.05, alpha=0.72)
 
     ax_d.set_xlabel("Period (s)", fontsize=7.6)
@@ -1911,7 +1914,7 @@ def make_fig09_csrm_slices_and_station(
     ax_d.tick_params(labelsize=6.8)
     ax_d.set_ylim(2.65, 4.42)
     ax_d.set_title(f"(e) Station #{st_id} ({st_xy[0]:.1f}°E, {st_xy[1]:.1f}°N): Dispersion", fontsize=7.8, fontweight="bold")
-    ax_d.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), fontsize=5.9, ncol=2, columnspacing=0.40, handlelength=1.1, framealpha=0.94)
+    ax_d.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), fontsize=5.6, ncol=2, columnspacing=0.35, handlelength=1.1, framealpha=0.94)
 
     # Panel (f): Station #10067 1D Vs(z) Profile
     ax_v = fig.add_subplot(gs_bot[1])
@@ -1925,6 +1928,18 @@ def make_fig09_csrm_slices_and_station(
     for mk, lbl, col, ls in st_methods:
         vs_m = z[f"station_1__vs_{mk}"]
         ax_v.plot(vs_m, z_pred, ls=ls, color=col, lw=1.35, label=lbl)
+
+    ax_v.text(
+        0.04,
+        0.48,
+        "SWI-TTA (official):\n$r_0 = 1.19 < 1.25$\nretains Aligned ZS",
+        transform=ax_v.transAxes,
+        ha="left",
+        va="center",
+        fontsize=5.9,
+        color="#1F5A8A",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#F2F6FA", edgecolor="#1F5A8A", lw=0.65, alpha=0.95),
+    )
 
     ax_v.set_ylim(120.0, 0.0)
     ax_v.set_xlim(2.6, 4.65)
@@ -1953,8 +1968,8 @@ def generate_all_main_figures(
     )
     builders = [
         ("fig01_workflow_and_protocol", make_fig01_workflow_and_protocol),
-        ("fig02_benchmark_overview", make_fig02_benchmark_overview),
-        ("fig03_disba_root_skipping", make_fig03_disba_root_skipping),
+        ("fig02_disba_root_skipping", make_fig02_disba_root_skipping),
+        ("fig03_benchmark_overview", make_fig03_benchmark_overview),
         ("fig04_openswi_signature_curves", make_fig04_openswi_signature_curves),
         ("fig05_cross_backbone_signatures", make_fig05_cross_backbone_signatures),
         ("fig06_noise_amplitude_scan", make_fig06_noise_amplitude_scan),

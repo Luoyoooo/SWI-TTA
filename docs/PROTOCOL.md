@@ -1,6 +1,6 @@
-# Station selection for test-time refinement
+# Diagnostic verification and selective test-time refinement protocol
 
-This protocol translates our diagnostic findings into an actionable engineering checklist for applying test-time adaptation (TTA) to pretrained deep-learning surface-wave dispersion inversion models (e.g., OpenSWI, DispFormer).
+This protocol translates our dispersion-misfit decoupling and physics-guardrail diagnostics into an actionable checklist for applying test-time adaptation (TTA) to pretrained deep-learning surface-wave dispersion inversion models (e.g., OpenSWI, DispFormer).
 
 ---
 

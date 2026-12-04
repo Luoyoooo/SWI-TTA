@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SWI-TTA | Selecting stations for test-time refinement in surface-wave dispersion inversion</title>
-  <meta name="description" content="Selecting stations for test-time refinement in surface-wave dispersion inversion. Software, benchmark comparisons and field diagnostics for the accompanying manuscript.">
+  <title>SWI-TTA | Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion</title>
+  <meta name="description" content="Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion. Software, benchmark comparisons and field diagnostics for the accompanying manuscript.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
   <section id="top" class="hero">
     <div class="container">
       <div class="venue-pill">SWI-TTA &middot; Companion software</div>
-      <h1>Selecting stations for test-time refinement in surface-wave dispersion inversion</h1>
+      <h1>Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion</h1>
 
 
 
@@ -68,7 +68,7 @@
           alt="SWI-TTA Graphical Abstract summarizing forward-solver root skipping, noise-floor semi-convergence, and the four-step operational protocol."
         >
         <p class="figure-caption">
-          <strong>Overview.</strong> Forward-solver convergence, synthetic velocity-error diagnostics, and station selection using a calibrated domain noise floor.
+          <strong>Overview.</strong> Forward-solver root-skipping audit, noise-floor dispersion-misfit decoupling diagnostics, and selective test-time refinement guided by a calibrated domain noise floor.
         </p>
       </div>
 
@@ -100,10 +100,10 @@
       <p class="section-eyebrow">Abstract &amp; Diagnostic Problem Chain</p>
       <h2 class="section-title">How Far Can Dispersion Misfit Reduction Be Trusted?</h2>
       <div class="question-callout">
-        Which stations benefit from test-time refinement when velocity labels are unavailable?
+        Without shear-wave velocity ground truth, when does lowering held-out dispersion misfit fail to indicate improved velocity structure, and how reliably can noise-floor diagnostics gate test-time refinement?
       </div>
       <p class="abstract-text">
-        SWI-TTA compares initial dispersion misfit with a calibrated noise floor to select stations for refinement. Both selective and full-array refinement use the same internal early stopping rule and per-station step limit. Synthetic benchmarks provide known velocities for comparison. On field arrays, held-out dispersion and correlations with reference models describe fit and lateral consistency.
+        Across two Transformer backbones and six synthetic domains, reducing held-out dispersion misfit can accompany higher <em>V<sub>s</sub></em> error due to coarse-step <code>disba</code> modal root skipping in shallow low-velocity zones and near-noise-floor semi-convergence with correlated period noise. Common safeguards (discrepancy stopping, depth freezing below &lambda;<sub>max</sub>/3, and correlation with co-derived tomographic references) can all fail or mislead. SWI-TTA operationalizes converged forward verification, calibrated noise-floor screening, unfrozen internal holdout early stopping, and exact rollback across synthetic and field arrays.
       </p>
 
       <div class="chain-grid">
@@ -157,15 +157,15 @@
 
       <div class="panel-card">
         <div class="tab-pane active" data-tab-id="solver-fig3">
-          <img class="figure-img" src="assets/figures/main/fig03_disba_root_skipping.png" onerror="this.onerror=null;this.src='../figures/main/fig03_disba_root_skipping.png';" alt="Figure 2: disba root skipping and tail collapse">
+          <img class="figure-img" src="assets/figures/main/fig02_disba_root_skipping.png" onerror="this.onerror=null;this.src='../figures/main/fig02_disba_root_skipping.png';" alt="Figure 2: disba root skipping and tail collapse">
           <p class="figure-caption"><strong>Figure 2.</strong> Fixed-profile Mode-0 recovery on representative LVZ profile <code>#9391</code> (<code>63.84%&rarr;0.65%</code>; independent 6&times;6 Dunkin check: <code>max |&Delta;c| = 7.79&times;10<sup>&minus;7</sup> km/s</code>, <code>0.000087%</code> relative difference) and population-wide collapse of shallow &gt;20% tails across step sizes.</p>
         </div>
         <div class="tab-pane" data-tab-id="solver-figS1">
-          <img class="figure-img" src="assets/figures/supplementary/figS02_lvz_counterfactual_examples.png" onerror="this.onerror=null;this.src='../figures/supplementary/figS02_lvz_counterfactual_examples.png';" alt="Figure S1: Six shallow LVZ counterfactual examples">
+          <img class="figure-img" src="assets/figures/supplementary/figS01_lvz_counterfactual_examples.png" onerror="this.onerror=null;this.src='../figures/supplementary/figS01_lvz_counterfactual_examples.png';" alt="Figure S1: Six shallow LVZ counterfactual examples">
           <p class="figure-caption"><strong>Supplementary Figure S1.</strong> Exact <code>&Delta;c = 2.5&times;10<sup>&minus;5</sup> km/s</code> fundamental-mode recovery vs. coarse-step Mode-1 jumps and LVZ-raised counterfactuals across all six representative shallow LVZ profiles.</p>
         </div>
         <div class="tab-pane" data-tab-id="solver-figS2">
-          <img class="figure-img" src="assets/figures/supplementary/figS03_old_vs_new_dc_scatter.png" onerror="this.onerror=null;this.src='../figures/supplementary/figS03_old_vs_new_dc_scatter.png';" alt="Figure S2: Old vs converged dc scatter">
+          <img class="figure-img" src="assets/figures/supplementary/figS02_old_vs_new_dc_scatter.png" onerror="this.onerror=null;this.src='../figures/supplementary/figS02_old_vs_new_dc_scatter.png';" alt="Figure S2: Old vs converged dc scatter">
           <p class="figure-caption"><strong>Supplementary Figure S2.</strong> Station-level scatter comparing default <code>&Delta;c = 5.0&times;10<sup>&minus;3</sup></code> vs. converged <code>2.5&times;10<sup>&minus;5</sup> km/s</code> held-out misfit across shallow (tail collapses) and deep (3,500 audited profiles unchanged) regimes.</p>
         </div>
       </div>
@@ -191,7 +191,7 @@
 
       <div class="panel-card">
         <div class="tab-pane active" data-tab-id="reg-fig2">
-          <img class="figure-img" src="assets/figures/main/fig02_benchmark_overview.png" onerror="this.onerror=null;this.src='../figures/main/fig02_benchmark_overview.png';" alt="Figure 3: Three-benchmark performance comparison">
+          <img class="figure-img" src="assets/figures/main/fig03_benchmark_overview.png" onerror="this.onerror=null;this.src='../figures/main/fig03_benchmark_overview.png';" alt="Figure 3: Three-benchmark performance comparison">
           <p class="figure-caption"><strong>Figure 3.</strong> Input alignment removes major cross-grid error at zero gradient cost. Subsequent TTA cuts <em>V<sub>s</sub></em> RMSE by <code>&minus;57.79%</code> under strong prior shift (LongBeach-Matched), yet degrades Deep Benchmark RMSE by <code>+21.86%</code> even while held-out dispersion misfit decreases from <code>1.681%</code> to <code>1.668%</code>.</p>
         </div>
         <div class="tab-pane" data-tab-id="reg-fig4">
@@ -381,7 +381,7 @@ vs_out, info = run_operational_protocol(
           <button class="copy-btn" data-copy-target="code-bib">Copy</button>
         </div>
         <pre id="code-bib">@unpublished{switta2026cg,
-  title   = {Selecting stations for test-time refinement in surface-wave dispersion inversion},
+  title   = {Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion},
   author  = {{SWI-TTA Authors}},
 
   year    = {2026},

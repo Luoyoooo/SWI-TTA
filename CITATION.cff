@@ -18,7 +18,7 @@ authors:
   - name: "SWI-TTA Authors"
 preferred-citation:
   type: unpublished
-  title: "Selecting stations for test-time refinement in surface-wave dispersion inversion"
+  title: "Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion"
   year: 2026
   authors:
     - name: "SWI-TTA Authors"

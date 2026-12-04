@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "swi-tta"
 version = "1.0.0"
-description = "Station selection, forward-solver verification and test-time refinement for surface-wave dispersion inversion."
+description = "Dispersion-misfit diagnostics, forward-solver verification, and selective test-time refinement for neural surface-wave inversion."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

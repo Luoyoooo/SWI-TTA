@@ -12,7 +12,7 @@ python scripts/reproduce_all_figures.py
 python scripts/reproduce_tables.py
 ```
 
-The item numbers below follow the typeset manuscript. Output filenames retain their original identifiers.
+The item numbers and output filenames below align 1-to-1 with the typeset manuscript.
 
 ## Main Figures and Graphical Abstract
 
@@ -20,8 +20,8 @@ The item numbers below follow the typeset manuscript. Output filenames retain th
 | :--- | :--- | :--- | :--- |
 | **Graphical Abstract** | `figures/graphical_abstract.{pdf,png,svg}` | `swi_tta.visualization.main_figures.make_graphical_abstract` | `root_skipping_diagnostics.json`, `cross_backbone_diagnostics.json` |
 | **Figure 1** | `figures/main/fig01_workflow_and_protocol.{pdf,png,svg}` | `make_fig01_workflow_and_protocol` | `root_skipping_diagnostics.json` |
-| **Figure 2** | `figures/main/fig03_disba_root_skipping.{pdf,png,svg}` | `make_fig03_disba_root_skipping` | `root_skipping_diagnostics.json` |
-| **Figure 3** | `figures/main/fig02_benchmark_overview.{pdf,png,svg}` | `make_fig02_benchmark_overview` | `benchmark_overview.json`, `root_skipping_diagnostics.json` |
+| **Figure 2** | `figures/main/fig02_disba_root_skipping.{pdf,png,svg}` | `make_fig02_disba_root_skipping` | `root_skipping_diagnostics.json` |
+| **Figure 3** | `figures/main/fig03_benchmark_overview.{pdf,png,svg}` | `make_fig03_benchmark_overview` | `benchmark_overview.json`, `root_skipping_diagnostics.json` |
 | **Figure 4** | `figures/main/fig04_openswi_signature_curves.{pdf,png,svg}` | `make_fig04_openswi_signature_curves` | `cross_backbone_diagnostics.json` |
 | **Figure 5** | `figures/main/fig05_cross_backbone_signatures.{pdf,png,svg}` | `make_fig05_cross_backbone_signatures` | `cross_backbone_diagnostics.json` |
 | **Figure 6** | `figures/main/fig06_noise_amplitude_scan.{pdf,png,svg}` | `make_fig06_noise_amplitude_scan` | `cross_backbone_diagnostics.json` |
@@ -33,9 +33,9 @@ The item numbers below follow the typeset manuscript. Output filenames retain th
 
 | Manuscript Item | Output Stem | Generator Function | Primary `results_summary/` Inputs |
 | :--- | :--- | :--- | :--- |
-| **Figure S1** | `figures/supplementary/figS02_lvz_counterfactual_examples.{pdf,png,svg}` | `make_figS02_lvz_counterfactual_examples` | `root_skipping_diagnostics.json` |
-| **Figure S2** | `figures/supplementary/figS03_old_vs_new_dc_scatter.{pdf,png,svg}` | `make_figS03_old_vs_new_dc_scatter` | `root_skipping_diagnostics.json`, `root_skipping_scatter.npz` |
-| **Figure S3** | `figures/supplementary/figS01_iteration_curves_and_lag.{pdf,png,svg}` | `make_figS01_iteration_curves_and_lag` | `benchmark_overview.json` |
+| **Figure S1** | `figures/supplementary/figS01_lvz_counterfactual_examples.{pdf,png,svg}` | `make_figS01_lvz_counterfactual_examples` | `root_skipping_diagnostics.json` |
+| **Figure S2** | `figures/supplementary/figS02_old_vs_new_dc_scatter.{pdf,png,svg}` | `make_figS02_old_vs_new_dc_scatter` | `root_skipping_diagnostics.json`, `root_skipping_scatter.npz` |
+| **Figure S3** | `figures/supplementary/figS03_iteration_curves_and_lag.{pdf,png,svg}` | `make_figS03_iteration_curves_and_lag` | `benchmark_overview.json` |
 | **Figure S4** | `figures/supplementary/figS04_safe_tta_alpha_sensitivity.{pdf,png,svg}` | `make_figS04_safe_tta_alpha_sensitivity` | `safe_tta_validation_audit.json` |
 | **Figure S5** | `figures/supplementary/figS05_field_spatial_misfit_and_data.{pdf,png,svg}` | `make_figS05_field_spatial_misfit_and_data` | `field_slices_longbeach.npz`, `field_slices_csrm.npz`, `calibration_and_domains.json` |
 

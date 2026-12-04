@@ -1,6 +1,6 @@
 # SWI-TTA User Guide
 
-This user guide documents the inputs, outputs, command-line options, Python API, and expected behavior of **SWI-TTA** (Python package `swi_tta`, v1.0.0), supporting *Selecting stations for test-time refinement in surface-wave dispersion inversion*.
+This user guide documents the inputs, outputs, command-line options, Python API, and expected behavior of **SWI-TTA** (Python package `swi_tta`, v1.0.0), supporting *Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion*.
 
 ---
 

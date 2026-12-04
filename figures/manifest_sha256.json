@@ -7,24 +7,24 @@
     "svg"
   ],
   "n_figures": 15,
-  "total_size_bytes": 26273779,
-  "total_size_mb": 25.0566,
+  "total_size_bytes": 26204550,
+  "total_size_mb": 24.9906,
   "figures": {
     "fig01_workflow_and_protocol": {
       "pdf": {
         "relative_path": "main/fig01_workflow_and_protocol.pdf",
-        "size_bytes": 92982,
-        "sha256": "75479d38589fe3820e0f59c55fe0cd0a34ab94bf8f3e41b470a840f8928fab64"
+        "size_bytes": 86131,
+        "sha256": "f95a31a02387f9a86e2f9386320dc99a971aefe863e1ae75645ff3e7465df080"
       },
       "png": {
         "relative_path": "main/fig01_workflow_and_protocol.png",
-        "size_bytes": 737592,
-        "sha256": "cfb6e34e3e7f7f6e3701261db0487af845f86e13be290b1676e3d99c5edd49eb"
+        "size_bytes": 682423,
+        "sha256": "3504fe72cb79e8048e051ab2c328dc50c844b4c008bd35859205f463c7a0ae4a"
       },
       "svg": {
         "relative_path": "main/fig01_workflow_and_protocol.svg",
-        "size_bytes": 94719,
-        "sha256": "e38e64a553a88f8b5a4547880a153f2060f60c04b8a835b2f7b14d539a8b11dd"
+        "size_bytes": 87510,
+        "sha256": "4d70e6468b93ce3e48b30800a799419d3207c0a4c48b4e309eda07b9ca427d75"
       }
     },
     "fig02_disba_root_skipping": {

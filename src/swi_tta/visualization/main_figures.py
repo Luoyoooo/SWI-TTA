@@ -90,25 +90,30 @@ def _draw_box(
 
 
 # ---------------------------------------------------------------------------
-# Figure 1: Diagnostic Evaluation Framework & Four-Step Safe-TTA Protocol
-# (Restrained geoscience editorial vector layout in true 1:1 millimetre space)
+# Figure 1: Diagnostic Evaluation Workflow & Selective Refinement Protocol
+# (Clean technical journal schematic in true 1:1 millimetre coordinates,
+#  strictly sharing the unified Okabe-Ito palette from style.PALETTE)
 # ---------------------------------------------------------------------------
 
-_F1_INK = "#111827"
-_F1_TEXT = "#334155"
-_F1_MUTED = "#64748B"
-_F1_LINE = "#94A3B8"
-_F1_BORDER = "#CBD5E1"
-_F1_BAND = "#FAFAFB"
-_F1_HDR = "#F1F5F9"
-_F1_BADGE = "#334155"
+_F1_INK = PALETTE["black"]
+_F1_TEXT = "#262626"
+_F1_MUTED = PALETTE["dark_gray"]
+_F1_RULE = "#4D4D4D"
+_F1_DIV = PALETTE["light_gray"]
+_F1_NEUTRAL_BG = "#F5F7F9"
 
-_F1_NAVY = "#1F5A8A"
-_F1_NAVY_BG = "#F2F6FA"
-_F1_RUST = "#B8502A"
-_F1_RUST_BG = "#FAF2EE"
-_F1_SAGE = "#2E7D6F"
-_F1_SAGE_BG = "#F1F7F5"
+# Canonical Okabe-Ito strokes paired with print-legible dark text inks and pale fills
+_F1_BLUE = PALETTE["blue"]
+_F1_BLUE_TXT = "#005587"
+_F1_BLUE_BG = "#EEF5FB"
+
+_F1_TEAL = PALETTE["teal"]
+_F1_TEAL_TXT = "#006E50"
+_F1_TEAL_BG = "#EDF7F2"
+
+_F1_VERM = PALETTE["vermillion"]
+_F1_VERM_TXT = "#A84300"
+_F1_VERM_BG = "#FDF1EA"
 
 
 def _fmt_sci_tex(val: float) -> str:
@@ -118,7 +123,7 @@ def _fmt_sci_tex(val: float) -> str:
     return rf"{mant:.1f}\times 10^{{{exp}}}"
 
 
-def _f1_box(
+def _f1_rect(
     ax: plt.Axes,
     x: float,
     y: float,
@@ -126,17 +131,16 @@ def _f1_box(
     h: float,
     *,
     fc: str = "#FFFFFF",
-    ec: str = _F1_LINE,
-    lw: float = 0.75,
-    r: float = 1.8,
+    ec: str = _F1_RULE,
+    lw: float = 0.72,
     z: int = 2,
 ) -> None:
+    """Draw a crisp sharp-cornered technical frame."""
     ax.add_patch(
-        patches.FancyBboxPatch(
+        patches.Rectangle(
             (x, y),
             w,
             h,
-            boxstyle=f"round,pad=0.0,rounding_size={r}",
             facecolor=fc,
             edgecolor=ec,
             linewidth=lw,
@@ -145,72 +149,55 @@ def _f1_box(
     )
 
 
-def _f1_header_card(
+def _f1_stage_box(
     ax: plt.Axes,
     x: float,
     y: float,
     w: float,
     h: float,
-    num: str,
     title: str,
     *,
-    ec: str = _F1_LINE,
-    hdr_fc: str = _F1_HDR,
-    badge_fc: str = _F1_BADGE,
-    lw: float = 0.78,
-    hdr_h: float = 8.2,
-    badge_r: float = 2.20,
-    title_fs: float = 6.9,
-    r: float = 1.8,
+    ec: str = _F1_RULE,
+    lw: float = 0.72,
+    hdr_h: float = 6.4,
+    title_fs: float = 6.75,
+    title_align: str = "center",
 ) -> Tuple[float, float, float, float]:
-    """Draw a restrained flat card with uniform slate header and 1:1 true circular badge."""
-    _f1_box(ax, x, y, w, h, fc="#FFFFFF", ec=ec, lw=lw, r=r, z=2)
-
+    """Draw a clean journal-style white technical block with hairline title divider."""
+    _f1_rect(ax, x, y, w, h, fc="#FFFFFF", ec=ec, lw=lw, z=2)
     hy = y + h - hdr_h
-    ax.add_patch(
-        patches.FancyBboxPatch(
-            (x, hy),
-            w,
-            hdr_h,
-            boxstyle=f"round,pad=0.0,rounding_size={r}",
-            linewidth=0.0,
-            facecolor=hdr_fc,
-            zorder=3,
-        )
-    )
-    ax.add_patch(patches.Rectangle((x + 0.15, hy), w - 0.30, hdr_h * 0.45, linewidth=0.0, facecolor=hdr_fc, zorder=3))
-    ax.plot([x + 0.2, x + w - 0.2], [hy, hy], color=_F1_BORDER, lw=0.65, zorder=4)
-
-    cx = x + 4.1
-    cy = hy + hdr_h * 0.50
-    ax.add_patch(patches.Circle((cx, cy), radius=badge_r, facecolor=badge_fc, edgecolor="none", zorder=5))
-    ax.text(cx, cy - 0.08, num, ha="center", va="center", fontsize=6.4, fontweight="bold", color="white", zorder=6)
-
+    ax.plot([x + 0.8, x + w - 0.8], [hy, hy], color=_F1_DIV, lw=0.60, zorder=3)
+    if title_align == "left":
+        tx = x + 2.2
+        ha = "left"
+    else:
+        tx = x + w / 2.0
+        ha = "center"
     ax.text(
-        cx + badge_r + 1.5,
-        cy - 0.04,
+        tx,
+        hy + hdr_h * 0.50,
         title,
-        ha="left",
+        ha=ha,
         va="center",
         fontsize=title_fs,
         fontweight="bold",
         color=_F1_INK,
-        zorder=6,
+        zorder=4,
     )
-    return (x + 2.0, y + 1.6, w - 4.0, h - hdr_h - 2.6)
+    return (x + 2.0, y + 1.4, w - 4.0, h - hdr_h - 2.2)
 
 
-def _f1_straight_arrow(
+def _f1_arrow(
     ax: plt.Axes,
     x0: float,
     y0: float,
     x1: float,
     y1: float,
     *,
-    color: str = "#475569",
-    lw: float = 0.95,
-    head_len: float = 0.32,
-    head_w: float = 0.17,
+    color: str = _F1_RULE,
+    lw: float = 0.90,
+    head_len: float = 0.30,
+    head_w: float = 0.16,
     z: int = 5,
 ) -> None:
     ax.annotate(
@@ -234,16 +221,16 @@ def make_fig01_workflow_and_protocol(
     formats: Sequence[str] = ("pdf", "png", "svg"),
     dpi: int = 600,
 ) -> Dict[str, Dict[str, object]]:
-    """Generate Figure 1: restrained vector diagnostic pipeline and 4-step operational protocol."""
+    """Generate Figure 1: technical diagnostic workflow and four-step SWI-TTA protocol."""
     apply_cg_style()
     rs = _load_json(summary_dir, "root_skipping_diagnostics.json")
     dc_sh = float(rs["step_sizes_km_s"]["shallow_converged"])
     dc_dp = float(rs["step_sizes_km_s"]["deep_converged"])
 
     W = DOUBLE_COL_MM
-    HA = 56.0
-    HB = 74.0
-    GAP_MM = 5.0
+    HA = 52.0
+    HB = 70.0
+    GAP_MM = 4.5
     TOTAL_H = HA + HB + GAP_MM
 
     fig = plt.figure(figsize=(mm_to_in(W), mm_to_in(TOTAL_H)))
@@ -260,19 +247,20 @@ def make_fig01_workflow_and_protocol(
         bottom=0.006,
     )
 
-    # Panel (a): Zero-Leakage Diagnostic Evaluation Pipeline
+    # ------------------------------------------------------------------
+    # Panel (a): Zero-leakage diagnostic evaluation workflow
+    # ------------------------------------------------------------------
     ax_a = fig.add_subplot(gs[0])
     ax_a.set_xlim(0.0, W)
     ax_a.set_ylim(0.0, HA)
     ax_a.set_aspect("equal")
     ax_a.axis("off")
 
-    _f1_box(ax_a, 0.8, 0.8, W - 1.6, HA - 1.6, fc=_F1_BAND, ec=_F1_BORDER, lw=0.70, r=2.4, z=0)
     ax_a.text(
-        4.0,
-        HA - 3.6,
-        "(a) Zero-Leakage Diagnostic Evaluation Pipeline",
-        fontsize=8.5,
+        1.0,
+        HA - 1.2,
+        "(a) Zero-leakage diagnostic evaluation workflow",
+        fontsize=8.6,
         fontweight="bold",
         color=_F1_INK,
         va="top",
@@ -280,20 +268,22 @@ def make_fig01_workflow_and_protocol(
         zorder=5,
     )
 
-    cw = 29.0
-    gap = 3.25
-    x0 = 4.0
-    cy0, ch = 3.8, 43.2
+    cw = 29.6
+    gap = 4.0
+    x0 = 1.0
+    cy0, ch = 3.2, 41.6
 
-    # Card 1: Dispersion Input
-    bx, by, bw, bh = _f1_header_card(ax_a, x0, cy0, cw, ch, "1", "Dispersion Input", title_fs=6.8)
-    gx, gy, gw, gh = bx + 0.6, by + 9.2, bw - 1.2, bh - 10.2
-    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_MUTED, lw=0.70, zorder=4)
+    # Stage 1: Dispersion input
+    bx, by, bw, bh = _f1_stage_box(ax_a, x0, cy0, cw, ch, "1. Dispersion input")
+    gx, gy, gw, gh = bx + 2.0, by + 10.2, bw - 2.8, bh - 11.6
+    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_RULE, lw=0.70, zorder=4)
+    ax_a.text(gx - 0.9, gy + gh, r"$c$", ha="right", va="top", fontsize=5.7, color=_F1_MUTED)
+    ax_a.text(gx + gw, gy - 0.8, r"$T$", ha="right", va="top", fontsize=5.7, color=_F1_MUTED)
     tx = np.linspace(0.08, 0.92, 9)
     ty = 0.22 + 0.66 * (1.0 - np.exp(-2.6 * tx))
     kept_idx = [0, 1, 3, 4, 6, 7, 8]
     ho_idx = [2, 5]
-    ax_a.plot(gx + tx * gw, gy + ty * gh, "-", color="#94A3B8", lw=0.80, zorder=4)
+    ax_a.plot(gx + tx * gw, gy + ty * gh, "-", color=PALETTE["mid_gray"], lw=0.85, zorder=4)
     ax_a.scatter(gx + tx[kept_idx] * gw, gy + ty[kept_idx] * gh, s=11, color=_F1_INK, zorder=5)
     ax_a.scatter(
         gx + tx[ho_idx] * gw,
@@ -301,130 +291,180 @@ def make_fig01_workflow_and_protocol(
         s=15,
         marker="D",
         facecolors="white",
-        edgecolors=_F1_RUST,
-        linewidths=0.95,
+        edgecolors=_F1_VERM,
+        linewidths=1.0,
         zorder=6,
     )
-    ax_a.text(gx + gw * 0.96, gy + gh * 0.06, "Kept / HO", ha="right", va="bottom", fontsize=6.0, color=_F1_MUTED, zorder=6)
-    ax_a.text(x0 + cw / 2, by + 3.6, "Seal 20% interior\nbefore alignment", ha="center", va="center", fontsize=6.1, color=_F1_TEXT, linespacing=1.18, zorder=5)
-
-    # Card 2: Input Alignment
-    x1 = x0 + (cw + gap)
-    bx, by, bw, bh = _f1_header_card(ax_a, x1, cy0, cw, ch, "2", "Input Alignment", title_fs=6.8)
-    gx, gy, gw, gh = bx + 0.6, by + 9.2, bw - 1.2, bh - 10.2
-    y_top, y_bot = gy + gh * 0.66, gy + gh * 0.28
-    ax_a.plot([gx + 0.5, gx + gw - 0.5], [y_top, y_top], color="#94A3B8", lw=0.80, zorder=4)
-    ax_a.plot([gx + 0.5, gx + gw - 0.5], [y_bot, y_bot], color=_F1_NAVY, lw=1.10, zorder=4)
-    raw_pts = np.array([0.10, 0.24, 0.35, 0.57, 0.75, 0.89])
-    uni_pts = np.linspace(0.10, 0.90, 7)
-    ax_a.scatter(gx + raw_pts * gw, np.full_like(raw_pts, y_top), s=11, color=_F1_MUTED, zorder=5)
-    ax_a.scatter(gx + uni_pts * gw, np.full_like(uni_pts, y_bot), s=11, marker="s", color=_F1_NAVY, zorder=5)
-    for rx in [0.18, 0.50, 0.82]:
-        _f1_straight_arrow(ax_a, gx + rx * gw, y_top - 1.4, gx + rx * gw, y_bot + 1.5, color=_F1_NAVY, lw=0.72, head_len=0.25, head_w=0.13)
-    ax_a.text(gx + gw / 2, gy + gh * 0.96, "Field grid", ha="center", va="top", fontsize=6.0, color=_F1_MUTED, zorder=6)
-    ax_a.text(gx + gw / 2, gy + gh * 0.01, "Train grid", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=_F1_NAVY, zorder=6)
-    ax_a.text(x1 + cw / 2, by + 3.6, "Resample to training\ngrid (zero leak)", ha="center", va="center", fontsize=6.1, color=_F1_TEXT, linespacing=1.18, zorder=5)
-
-    # Card 3: Backbone & TTA
-    x2 = x0 + 2 * (cw + gap)
-    bx, by, bw, bh = _f1_header_card(ax_a, x2, cy0, cw, ch, "3", "Backbone & TTA", title_fs=6.8)
-    gx, gy, gw, gh = bx + 0.5, by + 9.2, bw - 1.0, bh - 10.2
-    trap = patches.Polygon(
-        [
-            [gx + 0.4, gy + gh * 0.88],
-            [gx + gw * 0.37, gy + gh * 0.76],
-            [gx + gw * 0.37, gy + gh * 0.42],
-            [gx + 0.4, gy + gh * 0.30],
-        ],
-        closed=True,
-        facecolor="#E2E8F0",
-        edgecolor="#475569",
-        lw=0.80,
-        zorder=4,
-    )
-    ax_a.add_patch(trap)
-    ax_a.text(gx + gw * 0.19, gy + gh * 0.59, "NN", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_INK, zorder=5)
-    _f1_box(ax_a, gx + gw * 0.52, gy + gh * 0.34, gw * 0.45, gh * 0.48, fc="#FFFFFF", ec="#64748B", lw=0.72, r=1.0, z=4)
-    pz = np.array([0.76, 0.62, 0.62, 0.50, 0.50, 0.40])
-    pv = np.array([0.58, 0.62, 0.72, 0.72, 0.84, 0.90])
-    ax_a.plot(gx + pv * gw, gy + pz * gh, "-", color=_F1_NAVY, lw=1.05, zorder=5)
-    ax_a.text(gx + gw * 0.74, gy + gh * 0.85, r"$\hat{V}_s(z)$", ha="center", va="bottom", fontsize=6.3, color=_F1_INK, zorder=6)
-    _f1_straight_arrow(ax_a, gx + gw * 0.38, gy + gh * 0.58, gx + gw * 0.51, gy + gh * 0.58, color="#475569", lw=0.80, head_len=0.24, head_w=0.13)
-    cy_bot = gy + gh * 0.16
-    ax_a.plot([gx + gw * 0.74, gx + gw * 0.74, gx + gw * 0.19], [gy + gh * 0.34, cy_bot, cy_bot], color=_F1_NAVY, lw=0.82, zorder=5)
-    _f1_straight_arrow(ax_a, gx + gw * 0.19, cy_bot, gx + gw * 0.19, gy + gh * 0.31, color=_F1_NAVY, lw=0.82, head_len=0.25, head_w=0.13)
-    ax_a.text(gx + gw * 0.50, gy - 0.4, "Cycle loss", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=_F1_NAVY, zorder=6)
-    ax_a.text(x2 + cw / 2, by + 3.6, "OpenSWI / DispFormer\n+ surrogate loop", ha="center", va="center", fontsize=6.1, color=_F1_TEXT, linespacing=1.18, zorder=5)
-
-    # Card 4: Exact disba
-    x3 = x0 + 3 * (cw + gap)
-    bx, by, bw, bh = _f1_header_card(ax_a, x3, cy0, cw, ch, "4", "Exact disba", title_fs=6.8)
-    gx, gy, gw, gh = bx + 0.6, by + 9.2, bw - 1.2, bh - 10.2
-    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_MUTED, lw=0.70, zorder=4)
-    rx = np.linspace(0.08, 0.92, 16)
-    y_m0 = 0.24 + 0.04 * rx
-    y_jump = 0.24 + 0.58 * (1.0 / (1.0 + np.exp(-9.0 * (rx - 0.42))))
-    ax_a.plot(gx + rx * gw, gy + y_jump * gh, "--", color=_F1_RUST, lw=0.95, zorder=4)
-    ax_a.plot(gx + rx * gw, gy + y_m0 * gh, "-", color=_F1_SAGE, lw=1.25, zorder=5)
-    ax_a.scatter(gx + rx[::3] * gw, gy + y_m0[::3] * gh, s=8, color=_F1_INK, zorder=6)
-    ax_a.text(gx + gw * 0.04, gy + gh * 0.96, "Mode 1", ha="left", va="top", fontsize=6.0, color=_F1_RUST, zorder=6)
-    ax_a.text(gx + gw * 0.96, gy + gh * 0.02, "Mode 0", ha="right", va="bottom", fontsize=6.0, fontweight="bold", color=_F1_SAGE, zorder=6)
+    # Compact inline legend tucked cleanly into the open bottom-right quadrant
+    lx = gx + gw * 0.54
+    ax_a.scatter([lx], [gy + gh * 0.28], s=9, color=_F1_INK, zorder=6)
+    ax_a.text(lx + 1.5, gy + gh * 0.28, "Kept", ha="left", va="center", fontsize=5.6, color=_F1_INK, zorder=6)
+    ax_a.scatter([lx], [gy + gh * 0.11], s=11, marker="D", facecolors="white", edgecolors=_F1_VERM, linewidths=0.9, zorder=6)
+    ax_a.text(lx + 1.5, gy + gh * 0.11, "HO", ha="left", va="center", fontsize=5.6, color=_F1_VERM_TXT, zorder=6)
     ax_a.text(
-        x3 + cw / 2,
-        by + 3.6,
-        f"Sh.: ${_fmt_sci_tex(dc_sh)}$ km/s\nDp.: ${_fmt_sci_tex(dc_dp)}$ km/s",
+        x0 + cw / 2.0,
+        by + 3.4,
+        "Mask 20% interior\nbefore alignment",
         ha="center",
         va="center",
-        fontsize=6.0,
+        fontsize=5.95,
         color=_F1_TEXT,
-        linespacing=1.18,
+        linespacing=1.20,
         zorder=5,
     )
 
-    # Card 5: Regime Audit
+    # Stage 2: Period alignment
+    x1 = x0 + (cw + gap)
+    bx, by, bw, bh = _f1_stage_box(ax_a, x1, cy0, cw, ch, "2. Period alignment")
+    gx, gy, gw, gh = bx + 0.8, by + 10.2, bw - 1.6, bh - 11.6
+    y_top, y_bot = gy + gh * 0.68, gy + gh * 0.28
+    ax_a.plot([gx + 0.4, gx + gw - 0.4], [y_top, y_top], color=PALETTE["mid_gray"], lw=0.85, zorder=4)
+    ax_a.plot([gx + 0.4, gx + gw - 0.4], [y_bot, y_bot], color=_F1_BLUE, lw=1.15, zorder=4)
+    raw_pts = np.array([0.09, 0.24, 0.36, 0.58, 0.76, 0.90])
+    uni_pts = np.linspace(0.09, 0.91, 7)
+    ax_a.scatter(gx + raw_pts * gw, np.full_like(raw_pts, y_top), s=11, color=_F1_MUTED, zorder=5)
+    ax_a.scatter(gx + uni_pts * gw, np.full_like(uni_pts, y_bot), s=11, marker="s", color=_F1_BLUE, zorder=5)
+    for rx in (0.18, 0.50, 0.82):
+        _f1_arrow(ax_a, gx + rx * gw, y_top - 1.4, gx + rx * gw, y_bot + 1.5, color=_F1_BLUE, lw=0.75, head_len=0.24, head_w=0.13)
+    ax_a.text(gx + gw / 2.0, gy + gh * 0.97, "Field grid", ha="center", va="top", fontsize=5.85, color=_F1_MUTED, zorder=6)
+    ax_a.text(gx + gw / 2.0, gy + gh * 0.00, r"Train grid ($\mathbf{g}_{\mathrm{train}}$)", ha="center", va="bottom", fontsize=5.75, fontweight="bold", color=_F1_BLUE_TXT, zorder=6)
+    ax_a.text(
+        x1 + cw / 2.0,
+        by + 3.4,
+        "Interpolate kept only\n(no extrapolation)",
+        ha="center",
+        va="center",
+        fontsize=5.95,
+        color=_F1_TEXT,
+        linespacing=1.20,
+        zorder=5,
+    )
+
+    # Stage 3: Backbone & TTA
+    x2 = x0 + 2 * (cw + gap)
+    bx, by, bw, bh = _f1_stage_box(ax_a, x2, cy0, cw, ch, "3. Backbone & TTA")
+    gx, gy, gw, gh = bx + 0.6, by + 10.2, bw - 1.2, bh - 11.6
+    trap = patches.Polygon(
+        [
+            [gx + 0.3, gy + gh * 0.88],
+            [gx + gw * 0.36, gy + gh * 0.76],
+            [gx + gw * 0.36, gy + gh * 0.42],
+            [gx + 0.3, gy + gh * 0.30],
+        ],
+        closed=True,
+        facecolor=_F1_NEUTRAL_BG,
+        edgecolor=_F1_RULE,
+        lw=0.78,
+        zorder=4,
+    )
+    ax_a.add_patch(trap)
+    ax_a.text(gx + gw * 0.18, gy + gh * 0.59, "NN", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_INK, zorder=5)
+    _f1_arrow(ax_a, gx + gw * 0.37, gy + gh * 0.59, gx + gw * 0.52, gy + gh * 0.59, color=_F1_RULE, lw=0.80, head_len=0.23, head_w=0.12)
+    # Open-axis 1D layered Vs(z) profile (geophysics convention: depth z downward)
+    px0, px1 = gx + gw * 0.56, gx + gw * 0.98
+    py0, py1 = gy + gh * 0.34, gy + gh * 0.82
+    ax_a.plot([px0, px0, px1], [py0, py1, py1], color=_F1_RULE, lw=0.68, zorder=4)
+    ax_a.text(px0 - 0.7, py0 + 0.2, r"$z$", ha="right", va="bottom", fontsize=5.3, color=_F1_MUTED)
+    pz = np.array([0.96, 0.68, 0.68, 0.42, 0.42, 0.08])
+    pv = np.array([0.14, 0.22, 0.46, 0.48, 0.74, 0.88])
+    ax_a.plot(px0 + pv * (px1 - px0), py0 + pz * (py1 - py0), "-", color=_F1_BLUE, lw=1.20, zorder=5)
+    ax_a.text((px0 + px1) / 2.0, py1 + 0.7, r"$\hat{V}_s(z)$", ha="center", va="bottom", fontsize=6.1, color=_F1_INK, zorder=6)
+    cy_bot = gy + gh * 0.16
+    # Arrowhead meets the slanted bottom edge of the NN trapezoid cleanly at x = gx + gw*0.18
+    nn_bot_y = gy + gh * (0.30 + (0.42 - 0.30) * ((gw * 0.18 - 0.3) / (gw * 0.36 - 0.3)))
+    ax_a.plot([px0 + (px1 - px0) * 0.50, px0 + (px1 - px0) * 0.50, gx + gw * 0.18], [py0 - 0.2, cy_bot, cy_bot], color=_F1_BLUE, lw=0.85, zorder=5)
+    _f1_arrow(ax_a, gx + gw * 0.18, cy_bot, gx + gw * 0.18, nn_bot_y - 0.15, color=_F1_BLUE, lw=0.85, head_len=0.24, head_w=0.13)
+    ax_a.text(gx + gw * 0.50, gy - 0.7, "Cycle loss", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=_F1_BLUE_TXT, zorder=6)
+    ax_a.text(
+        x2 + cw / 2.0,
+        by + 3.4,
+        "OpenSWI / DispFormer\n+ surrogate loop",
+        ha="center",
+        va="center",
+        fontsize=5.95,
+        color=_F1_TEXT,
+        linespacing=1.20,
+        zorder=5,
+    )
+
+    # Stage 4: Exact disba
+    x3 = x0 + 3 * (cw + gap)
+    bx, by, bw, bh = _f1_stage_box(ax_a, x3, cy0, cw, ch, "4. Exact disba")
+    gx, gy, gw, gh = bx + 2.0, by + 10.2, bw - 2.8, bh - 11.6
+    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_RULE, lw=0.70, zorder=4)
+    ax_a.text(gx - 0.9, gy + gh, r"$c$", ha="right", va="top", fontsize=5.7, color=_F1_MUTED)
+    ax_a.text(gx + gw, gy - 0.8, r"$T$", ha="right", va="top", fontsize=5.7, color=_F1_MUTED)
+    rx = np.linspace(0.08, 0.92, 16)
+    y_m0 = 0.24 + 0.04 * rx
+    y_jump = 0.24 + 0.58 * (1.0 / (1.0 + np.exp(-9.0 * (rx - 0.42))))
+    ax_a.plot(gx + rx * gw, gy + y_jump * gh, "--", color=_F1_VERM, lw=1.05, zorder=4)
+    ax_a.plot(gx + rx * gw, gy + y_m0 * gh, "-", color=_F1_TEAL, lw=1.35, zorder=5)
+    ax_a.scatter(gx + rx[::3] * gw, gy + y_m0[::3] * gh, s=8, color=_F1_INK, zorder=6)
+    ax_a.text(gx + gw * 0.05, gy + gh * 0.96, "Mode 1", ha="left", va="top", fontsize=5.85, color=_F1_VERM_TXT, zorder=6)
+    ax_a.text(gx + gw * 0.96, gy + gh * 0.03, "Mode 0", ha="right", va="bottom", fontsize=5.85, fontweight="bold", color=_F1_TEAL_TXT, zorder=6)
+    ax_a.text(
+        x3 + cw / 2.0,
+        by + 3.4,
+        f"Sh.: ${_fmt_sci_tex(dc_sh)}$ km/s\nDp.: ${_fmt_sci_tex(dc_dp)}$ km/s",
+        ha="center",
+        va="center",
+        fontsize=5.9,
+        color=_F1_TEXT,
+        linespacing=1.20,
+        zorder=5,
+    )
+
+    # Stage 5: Regime audit
     x4 = x0 + 4 * (cw + gap)
-    bx, by, bw, bh = _f1_header_card(ax_a, x4, cy0, cw, ch, "5", "Regime Audit", title_fs=6.8)
-    gx, gy, gw, gh = bx + 0.6, by + 9.2, bw - 1.2, bh - 10.2
+    bx, by, bw, bh = _f1_stage_box(ax_a, x4, cy0, cw, ch, "5. Regime audit")
+    gx, gy, gw, gh = bx + 2.0, by + 10.2, bw - 2.8, bh - 11.6
     y_zero = gy + gh * 0.48
-    ax_a.add_patch(patches.Rectangle((gx, y_zero), gw, gy + gh - y_zero, facecolor=_F1_RUST_BG, alpha=0.90, lw=0, zorder=3))
-    ax_a.add_patch(patches.Rectangle((gx, gy), gw, y_zero - gy, facecolor=_F1_SAGE_BG, alpha=0.90, lw=0, zorder=3))
-    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_MUTED, lw=0.70, zorder=4)
-    ax_a.plot([gx, gx + gw], [y_zero, y_zero], ":", color="#475569", lw=0.70, zorder=4)
+    ax_a.add_patch(patches.Rectangle((gx, y_zero), gw, gy + gh - y_zero, facecolor=_F1_VERM_BG, lw=0, zorder=3))
+    ax_a.add_patch(patches.Rectangle((gx, gy), gw, y_zero - gy, facecolor=_F1_TEAL_BG, lw=0, zorder=3))
+    ax_a.plot([gx, gx, gx + gw], [gy + gh, gy, gy], color=_F1_RULE, lw=0.70, zorder=4)
+    ax_a.plot([gx, gx + gw], [y_zero, y_zero], "--", color=_F1_RULE, lw=0.68, zorder=4)
+    ax_a.text(gx - 0.7, gy + gh, r"$\Delta$", ha="right", va="top", fontsize=5.6, color=_F1_MUTED)
+    ax_a.text(gx - 0.7, y_zero, "0", ha="right", va="center", fontsize=5.3, color=_F1_MUTED)
+    ax_a.text(gx + gw, gy - 0.8, r"$r_0$", ha="right", va="top", fontsize=5.6, color=_F1_MUTED)
     sx = np.linspace(0.08, 0.92, 8)
     sy = np.array([0.85, 0.72, 0.50, 0.34, 0.22, 0.16, 0.45, 0.80])
-    ax_a.plot(gx + sx * gw, gy + sy * gh, "-o", color=_F1_INK, lw=0.95, ms=2.1, zorder=5)
-    ax_a.text(gx + gw * 0.52, gy + gh * 0.94, "Harm", ha="center", va="top", fontsize=6.0, fontweight="bold", color=_F1_RUST, zorder=6)
-    ax_a.text(gx + gw * 0.52, gy + gh * 0.04, "Gain", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=_F1_SAGE, zorder=6)
+    ax_a.plot(gx + sx * gw, gy + sy * gh, "-o", color=_F1_INK, lw=0.98, ms=2.1, zorder=5)
+    ax_a.text(gx + gw * 0.52, gy + gh * 0.94, "Harm", ha="center", va="top", fontsize=5.85, fontweight="bold", color=_F1_VERM_TXT, zorder=6)
+    ax_a.text(gx + gw * 0.52, gy + gh * 0.04, "Gain", ha="center", va="bottom", fontsize=5.85, fontweight="bold", color=_F1_TEAL_TXT, zorder=6)
     ax_a.text(
-        x4 + cw / 2,
-        by + 3.6,
+        x4 + cw / 2.0,
+        by + 3.4,
         r"Bin by $r_0$ (or $r_0^{\mathrm{GT}}$)" + "\n" + r"Resolvable $V_s$ RMSE",
         ha="center",
         va="center",
-        fontsize=6.0,
+        fontsize=5.9,
         color=_F1_TEXT,
-        linespacing=1.18,
+        linespacing=1.20,
         zorder=5,
     )
 
     for k in range(4):
-        xa = x0 + k * (cw + gap) + cw + 0.35
-        xb = x0 + (k + 1) * (cw + gap) - 0.35
-        _f1_straight_arrow(ax_a, xa, cy0 + ch * 0.50, xb, cy0 + ch * 0.50, color="#475569", lw=1.00)
+        xa = x0 + k * (cw + gap) + cw + 0.40
+        xb = x0 + (k + 1) * (cw + gap) - 0.40
+        _f1_arrow(ax_a, xa, cy0 + ch * 0.50, xb, cy0 + ch * 0.50, color=_F1_RULE, lw=0.92)
 
-    # Panel (b): Four-Step Operational Diagnostic and Routing Protocol
+    # Subtle horizontal editorial rule separating Panel (a) and Panel (b)
+    ax_a.plot([1.0, W - 1.0], [0.4, 0.4], color=_F1_DIV, lw=0.65, zorder=2)
+
+    # ------------------------------------------------------------------
+    # Panel (b): Four-step selective refinement protocol (SWI-TTA)
+    # ------------------------------------------------------------------
     ax_b = fig.add_subplot(gs[1])
     ax_b.set_xlim(0.0, W)
     ax_b.set_ylim(0.0, HB)
     ax_b.set_aspect("equal")
     ax_b.axis("off")
 
-    _f1_box(ax_b, 0.8, 0.8, W - 1.6, HB - 1.6, fc=_F1_BAND, ec=_F1_BORDER, lw=0.70, r=2.4, z=0)
     ax_b.text(
-        4.0,
-        HB - 3.6,
-        "(b) Four-Step Operational Diagnostic and Routing Protocol",
-        fontsize=8.5,
+        1.0,
+        HB - 0.8,
+        "(b) Four-step selective refinement protocol (SWI-TTA)",
+        fontsize=8.6,
         fontweight="bold",
         color=_F1_INK,
         va="top",
@@ -432,222 +472,226 @@ def make_fig01_workflow_and_protocol(
         zorder=5,
     )
 
-    # Column 1: Step 1 & Step 2
-    c1x, c1w = 4.0, 37.0
+    # Column 1: Step 1 (top) & Step 2 (bottom)
+    c1x, c1w = 1.0, 38.5
 
-    bx, by, bw, bh = _f1_header_card(ax_b, c1x, 37.5, c1w, 27.0, "1", "Step 1: Align & ZS", hdr_h=7.8, badge_r=2.15, title_fs=6.8)
-    sy_mid = by + bh * 0.58
-    ax_b.plot([bx + 0.2, bx + 0.2, bx + 7.4], [sy_mid + 3.6, sy_mid - 3.4, sy_mid - 3.4], color=_F1_MUTED, lw=0.65, zorder=4)
-    p1x = np.linspace(bx + 1.0, bx + 6.8, 5)
-    p1y = sy_mid - 2.1 + 4.2 * (1 - np.exp(-0.55 * np.arange(5)))
-    ax_b.plot(p1x, p1y, "-", color="#94A3B8", lw=0.75, zorder=4)
+    bx, by, bw, bh = _f1_stage_box(ax_b, c1x, 34.5, c1w, 27.5, "Step 1. Align & zero-shot", hdr_h=6.2, title_align="left")
+    sy_mid = by + bh * 0.56
+    sx0 = bx + 1.3  # symmetrically centered inside Step 1
+    ax_b.plot([sx0, sx0, sx0 + 6.8], [sy_mid + 3.5, sy_mid - 3.3, sy_mid - 3.3], color=_F1_RULE, lw=0.65, zorder=4)
+    p1x = np.linspace(sx0 + 0.8, sx0 + 6.2, 5)
+    p1y = sy_mid - 2.0 + 4.1 * (1.0 - np.exp(-0.55 * np.arange(5)))
+    ax_b.plot(p1x, p1y, "-", color=PALETTE["mid_gray"], lw=0.75, zorder=4)
     ax_b.scatter(p1x[[0, 1, 3, 4]], p1y[[0, 1, 3, 4]], s=7, color=_F1_INK, zorder=5)
-    ax_b.scatter([p1x[2]], [p1y[2]], s=10, marker="D", facecolors="white", edgecolors=_F1_RUST, linewidths=0.85, zorder=6)
-    _f1_straight_arrow(ax_b, bx + 7.8, sy_mid, bx + 10.2, sy_mid, color="#475569", lw=0.80, head_len=0.23, head_w=0.12)
-    _f1_box(ax_b, bx + 10.4, sy_mid - 3.1, 6.0, 6.2, fc=_F1_NAVY_BG, ec=_F1_NAVY, lw=0.75, r=1.0, z=4)
-    ax_b.text(bx + 13.4, sy_mid, r"$\mathbf{g}_{\mathrm{train}}$", ha="center", va="center", fontsize=6.1, fontweight="bold", color=_F1_NAVY, zorder=5)
-    _f1_straight_arrow(ax_b, bx + 16.6, sy_mid, bx + 19.0, sy_mid, color="#475569", lw=0.80, head_len=0.23, head_w=0.12)
+    ax_b.scatter([p1x[2]], [p1y[2]], s=10, marker="D", facecolors="white", edgecolors=_F1_VERM, linewidths=0.85, zorder=6)
+    _f1_arrow(ax_b, sx0 + 7.2, sy_mid, sx0 + 9.6, sy_mid, color=_F1_RULE, lw=0.78, head_len=0.22, head_w=0.12)
+    _f1_rect(ax_b, sx0 + 9.8, sy_mid - 2.9, 6.0, 5.8, fc=_F1_BLUE_BG, ec=_F1_BLUE, lw=0.78, z=4)
+    ax_b.text(sx0 + 12.8, sy_mid, r"$\mathbf{g}_{\mathrm{train}}$", ha="center", va="center", fontsize=6.0, fontweight="bold", color=_F1_BLUE_TXT, zorder=5)
+    _f1_arrow(ax_b, sx0 + 16.1, sy_mid, sx0 + 18.5, sy_mid, color=_F1_RULE, lw=0.78, head_len=0.22, head_w=0.12)
     nn_poly = patches.Polygon(
-        [[bx + 19.2, sy_mid + 3.3], [bx + 24.4, sy_mid + 2.1], [bx + 24.4, sy_mid - 2.1], [bx + 19.2, sy_mid - 3.3]],
+        [[sx0 + 18.7, sy_mid + 3.2], [sx0 + 23.8, sy_mid + 2.0], [sx0 + 23.8, sy_mid - 2.0], [sx0 + 18.7, sy_mid - 3.2]],
         closed=True,
-        facecolor="#E2E8F0",
-        edgecolor="#475569",
-        lw=0.72,
+        facecolor=_F1_NEUTRAL_BG,
+        edgecolor=_F1_RULE,
+        lw=0.75,
         zorder=4,
     )
     ax_b.add_patch(nn_poly)
-    ax_b.text(bx + 21.7, sy_mid, r"$f_\theta$", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
-    _f1_straight_arrow(ax_b, bx + 24.7, sy_mid, bx + 27.1, sy_mid, color="#475569", lw=0.80, head_len=0.23, head_w=0.12)
-    ax_b.text(bx + 30.2, sy_mid, r"$\mathbf{v}_{s,i}^{(0)}$", ha="center", va="center", fontsize=6.4, fontweight="bold", color=_F1_INK, zorder=5)
-    ax_b.text(c1x + c1w / 2, by + 1.8, "Seal 20% HO  |  Input-Aligned ZS", ha="center", va="center", fontsize=5.95, color=_F1_TEXT, zorder=5)
+    ax_b.text(sx0 + 21.1, sy_mid, r"$f_\theta$", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
+    _f1_arrow(ax_b, sx0 + 24.1, sy_mid, sx0 + 26.5, sy_mid, color=_F1_RULE, lw=0.78, head_len=0.22, head_w=0.12)
+    ax_b.text(sx0 + 29.6, sy_mid, r"$\mathbf{v}_{s,i}^{(0)}$", ha="center", va="center", fontsize=6.4, fontweight="bold", color=_F1_INK, zorder=5)
+    ax_b.text(c1x + c1w / 2.0, by + 2.0, "Seal 20% HO; aligned zero-shot", ha="center", va="center", fontsize=5.85, color=_F1_TEXT, zorder=5)
 
-    _f1_straight_arrow(ax_b, c1x + c1w / 2, 37.2, c1x + c1w / 2, 32.0, color="#475569", lw=1.00)
+    _f1_arrow(ax_b, c1x + c1w / 2.0, 34.2, c1x + c1w / 2.0, 29.8, color=_F1_RULE, lw=0.92)
 
-    bx, by, bw, bh = _f1_header_card(ax_b, c1x, 4.5, c1w, 27.0, "2", "Step 2: Solver & Floor", hdr_h=7.8, badge_r=2.15, title_fs=6.8)
-    my = by + 4.8
+    bx, by, bw, bh = _f1_stage_box(ax_b, c1x, 2.0, c1w, 27.5, "Step 2. Solver & noise floor", hdr_h=6.2, title_align="left")
+    my = by + 5.2
     mh = 8.4
-    ax_b.text(bx + 7.4, my + mh + 2.4, r"disba $\Delta c \Rightarrow m_{0,i}$", ha="center", va="top", fontsize=5.75, fontweight="bold", color=_F1_INK, zorder=6)
-    ax_b.plot([bx + 0.8, bx + 0.8, bx + 14.0], [my + mh, my, my], color=_F1_MUTED, lw=0.65, zorder=4)
-    dx = np.linspace(bx + 1.6, bx + 13.4, 10)
+    ax_b.text(bx + 8.1, my + mh + 2.8, r"disba $\Delta c \rightarrow m_{0,i}$", ha="center", va="top", fontsize=5.75, fontweight="bold", color=_F1_INK, zorder=6)
+    ax_b.plot([bx + 1.3, bx + 1.3, bx + 14.9], [my + mh, my, my], color=_F1_RULE, lw=0.65, zorder=4)
+    dx = np.linspace(bx + 2.1, bx + 14.3, 10)
     dy0 = my + 1.9 + 0.7 * np.linspace(0, 1, 10)
-    dy1 = my + 1.9 + 5.2 * (1 / (1 + np.exp(-7 * (np.linspace(0, 1, 10) - 0.45))))
-    ax_b.plot(dx, dy1, "--", color=_F1_RUST, lw=0.80, alpha=0.85, zorder=4)
-    ax_b.plot(dx, dy0, "-", color=_F1_SAGE, lw=1.15, zorder=5)
+    dy1 = my + 1.9 + 5.2 * (1.0 / (1.0 + np.exp(-7.0 * (np.linspace(0, 1, 10) - 0.45))))
+    ax_b.plot(dx, dy1, "--", color=_F1_VERM, lw=0.85, alpha=0.90, zorder=4)
+    ax_b.plot(dx, dy0, "-", color=_F1_TEAL, lw=1.20, zorder=5)
 
-    hx0 = bx + 17.6
-    ax_b.text(hx0 + 7.2, my + mh + 2.4, r"Floor $\hat{\sigma}_D$", ha="center", va="top", fontsize=5.75, fontweight="bold", color=_F1_INK, zorder=6)
-    ax_b.plot([hx0, hx0, hx0 + 14.4], [my + mh, my, my], color=_F1_MUTED, lw=0.65, zorder=4)
+    hx0 = bx + 18.8
+    ax_b.text(hx0 + 7.2, my + mh + 2.8, r"Floor $\hat{\sigma}_D$", ha="center", va="top", fontsize=5.75, fontweight="bold", color=_F1_INK, zorder=6)
+    ax_b.plot([hx0, hx0, hx0 + 14.4], [my + mh, my, my], color=_F1_RULE, lw=0.65, zorder=4)
     bar_h = [2.2, 4.6, 6.4, 3.8, 1.8]
     for bi, bh_i in enumerate(bar_h):
-        ax_b.add_patch(patches.Rectangle((hx0 + 1.1 + bi * 2.5, my + 0.15), 1.9, bh_i, facecolor="#CBD5E1", edgecolor="#64748B", lw=0.45, zorder=4))
-    ax_b.plot([hx0 + 7.1, hx0 + 7.1], [my, my + mh - 0.3], "--", color=_F1_NAVY, lw=1.00, zorder=6)
-    ax_b.text(c1x + c1w / 2, by + 1.6, "Exact misfit  +  Classical floor", ha="center", va="center", fontsize=5.95, color=_F1_TEXT, zorder=5)
+        ax_b.add_patch(patches.Rectangle((hx0 + 1.1 + bi * 2.5, my + 0.15), 1.9, bh_i, facecolor="#D5DCE4", edgecolor=_F1_MUTED, lw=0.45, zorder=4))
+    ax_b.plot([hx0 + 7.05, hx0 + 7.05], [my, my + mh - 0.2], "--", color=_F1_BLUE, lw=1.05, zorder=6)
+    ax_b.text(c1x + c1w / 2.0, by + 2.0, "Exact kept misfit & classical floor", ha="center", va="center", fontsize=5.85, color=_F1_TEXT, zorder=5)
 
-    # Column 2: Step 3 Screen (explicit stacked Shallow S and Deep D regime bars)
-    c2x, c2w, c2y, c2h = 47.5, 33.0, 9.5, 50.0
-    bx, by, bw, bh = _f1_header_card(ax_b, c2x, c2y, c2w, c2h, "3", "Step 3: Screen", hdr_h=8.0, badge_r=2.15, title_fs=6.8)
+    # Column 2: Step 3 Station screening (quantitative linear r_0 axis)
+    c2x, c2w, c2y, c2h = 46.5, 37.5, 5.5, 53.0
+    bx, by, bw, bh = _f1_stage_box(ax_b, c2x, c2y, c2w, c2h, "Step 3. Station screening", hdr_h=6.2, title_align="left")
 
-    _f1_box(ax_b, bx + 1.0, by + 27.6, bw - 2.0, 9.6, fc=_F1_NAVY_BG, ec=_F1_NAVY, lw=0.85, r=1.6, z=4)
-    ax_b.text(c2x + c2w / 2, by + 32.4, r"$r_{0,i} = m_{0,i} / \hat{\sigma}_D$", ha="center", va="center", fontsize=7.9, fontweight="bold", color=_F1_INK, zorder=5)
-    ax_b.text(c2x + c2w / 2, by + 23.8, "Domain regime partition", ha="center", va="center", fontsize=5.95, color=_F1_TEXT, zorder=5)
+    # Compact sharp formula box
+    _f1_rect(ax_b, bx + 1.0, by + 34.0, bw - 2.0, 8.0, fc=_F1_NEUTRAL_BG, ec="#A0AAB4", lw=0.68, z=4)
+    ax_b.text(c2x + c2w / 2.0, by + 38.0, r"$r_{0,i} = m_{0,i} / \hat{\sigma}_D$", ha="center", va="center", fontsize=8.1, fontweight="bold", color=_F1_INK, zorder=5)
+    ax_b.text(c2x + c2w / 2.0, by + 30.2, r"Domain thresholds on $r_0$", ha="center", va="center", fontsize=5.95, color=_F1_TEXT, zorder=5)
 
+    # Quantitative linear r_0 scale: r_0 in [0, 4.2] mapped linearly onto bar_w
     bar_x = bx + 4.4
-    bar_w = bw - 5.2
+    bar_w = bw - 5.6
+    r_max = 4.2
+
+    def _rx(r_val: float) -> float:
+        return bar_x + (r_val / r_max) * bar_w
+
     bar_hh = 5.4
+    ys = by + 21.0
+    yd = by + 13.4
+    y_ax = by + 10.6
 
-    # Shallow (S) bar: A | B (no C outlier branch)
-    ys = by + 15.0
-    ax_b.text(bx + 1.9, ys + bar_hh / 2, "S", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
-    ws_a = bar_w * 0.44
+    # Vertical dotted alignment guides at exact decision thresholds
+    for rv in (1.25, 2.0, 3.0):
+        xv = _rx(rv)
+        ax_b.plot([xv, xv], [y_ax, ys + bar_hh], ":", color="#B8C0C8", lw=0.60, zorder=3)
+
+    # Shallow (S) row: [0, 2.0) -> A (Teal), [2.0, inf) -> B (Blue)
+    ax_b.text(bx + 1.8, ys + bar_hh / 2.0, "S", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
+    ws_a = _rx(2.0) - bar_x
     ws_b = bar_w - ws_a
-    ax_b.add_patch(patches.Rectangle((bar_x, ys), ws_a, bar_hh, facecolor="#64748B", lw=0, zorder=4))
-    ax_b.add_patch(patches.Rectangle((bar_x + ws_a, ys), ws_b, bar_hh, facecolor=_F1_NAVY, lw=0, zorder=4))
-    ax_b.text(bar_x + ws_a / 2, ys + bar_hh / 2, "A", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=5)
-    ax_b.text(bar_x + ws_a + ws_b / 2, ys + bar_hh / 2, "B", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=5)
+    _f1_rect(ax_b, bar_x, ys, ws_a, bar_hh, fc=_F1_TEAL_BG, ec=_F1_TEAL, lw=0.72, z=4)
+    _f1_rect(ax_b, bar_x + ws_a, ys, ws_b, bar_hh, fc=_F1_BLUE_BG, ec=_F1_BLUE, lw=0.72, z=4)
+    ax_b.text(bar_x + ws_a / 2.0, ys + bar_hh / 2.0, "A", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_TEAL_TXT, zorder=5)
+    ax_b.text(bar_x + ws_a + ws_b / 2.0, ys + bar_hh / 2.0, "B", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_BLUE_TXT, zorder=5)
 
-    # Deep (D) bar: A | B | C
-    yd = by + 8.0
-    ax_b.text(bx + 1.9, yd + bar_hh / 2, "D", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
-    wd_a = bar_w * 0.28
-    wd_b = bar_w * 0.38
+    # Deep (D) row: [0, 1.25) -> A (Teal), [1.25, 3.0] -> B (Blue), (3.0, inf) -> C (Vermillion)
+    ax_b.text(bx + 1.8, yd + bar_hh / 2.0, "D", ha="center", va="center", fontsize=6.2, fontweight="bold", color=_F1_INK, zorder=5)
+    wd_a = _rx(1.25) - bar_x
+    wd_b = _rx(3.0) - _rx(1.25)
     wd_c = bar_w - wd_a - wd_b
-    ax_b.add_patch(patches.Rectangle((bar_x, yd), wd_a, bar_hh, facecolor="#64748B", lw=0, zorder=4))
-    ax_b.add_patch(patches.Rectangle((bar_x + wd_a, yd), wd_b, bar_hh, facecolor=_F1_NAVY, lw=0, zorder=4))
-    ax_b.add_patch(patches.Rectangle((bar_x + wd_a + wd_b, yd), wd_c, bar_hh, facecolor=_F1_RUST, lw=0, zorder=4))
-    ax_b.text(bar_x + wd_a / 2, yd + bar_hh / 2, "A", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=5)
-    ax_b.text(bar_x + wd_a + wd_b / 2, yd + bar_hh / 2, "B", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=5)
-    ax_b.text(bar_x + wd_a + wd_b + wd_c / 2, yd + bar_hh / 2, "C", ha="center", va="center", fontsize=6.3, fontweight="bold", color="white", zorder=5)
+    _f1_rect(ax_b, bar_x, yd, wd_a, bar_hh, fc=_F1_TEAL_BG, ec=_F1_TEAL, lw=0.72, z=4)
+    _f1_rect(ax_b, bar_x + wd_a, yd, wd_b, bar_hh, fc=_F1_BLUE_BG, ec=_F1_BLUE, lw=0.72, z=4)
+    _f1_rect(ax_b, bar_x + wd_a + wd_b, yd, wd_c, bar_hh, fc=_F1_VERM_BG, ec=_F1_VERM, lw=0.72, z=4)
+    ax_b.text(bar_x + wd_a / 2.0, yd + bar_hh / 2.0, "A", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_TEAL_TXT, zorder=5)
+    ax_b.text(bar_x + wd_a + wd_b / 2.0, yd + bar_hh / 2.0, "B", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_BLUE_TXT, zorder=5)
+    ax_b.text(bar_x + wd_a + wd_b + wd_c / 2.0, yd + bar_hh / 2.0, "C", ha="center", va="center", fontsize=6.3, fontweight="bold", color=_F1_VERM_TXT, zorder=5)
 
-    ax_b.text(bar_x, yd - 1.3, "Low $r_0$", ha="left", va="top", fontsize=5.35, color=_F1_MUTED)
-    ax_b.text(bar_x + bar_w, yd - 1.3, "High $r_0$", ha="right", va="top", fontsize=5.35, color=_F1_MUTED)
-    ax_b.text(c2x + c2w / 2, by + 1.8, "S: Shallow  |  D: Deep", ha="center", va="center", fontsize=5.75, style="italic", color=_F1_MUTED)
+    # Shared linear r_0 axis with crisp ticks
+    _f1_arrow(ax_b, bar_x, y_ax, bar_x + bar_w + 1.2, y_ax, color=_F1_RULE, lw=0.72, head_len=0.22, head_w=0.11, z=5)
+    for rv, lbl in ((0.0, "0"), (1.25, "1.25"), (2.0, "2.0"), (3.0, "3.0")):
+        xv = _rx(rv)
+        ax_b.plot([xv, xv], [y_ax, y_ax - 1.2], color=_F1_RULE, lw=0.68, zorder=5)
+        ax_b.text(xv, y_ax - 1.8, lbl, ha="center", va="top", fontsize=5.4, color=_F1_MUTED, zorder=5)
+    ax_b.text(bar_x + bar_w + 1.0, y_ax - 1.8, r"$r_0$", ha="right", va="top", fontsize=5.6, fontweight="bold", color=_F1_INK, zorder=5)
+    ax_b.text(c2x + c2w / 2.0, by + 2.0, "S: Shallow   |   D: Deep", ha="center", va="center", fontsize=5.75, color=_F1_MUTED, zorder=5)
 
     # Straight horizontal arrows Col 1 -> Col 2
-    _f1_straight_arrow(ax_b, c1x + c1w + 0.4, 51.0, c2x - 0.4, 51.0, color="#475569", lw=1.00)
-    _f1_straight_arrow(ax_b, c1x + c1w + 0.4, 18.0, c2x - 0.4, 18.0, color="#475569", lw=1.00)
+    _f1_arrow(ax_b, c1x + c1w + 0.35, 48.2, c2x - 0.35, 48.2, color=_F1_RULE, lw=0.92)
+    _f1_arrow(ax_b, c1x + c1w + 0.35, 15.8, c2x - 0.35, 15.8, color=_F1_RULE, lw=0.92)
 
-    # Column 3: Three Restrained Visual-First Regime Cards
-    c3x, c3w = 101.5, 60.5
-    rh = 17.8
+    # Column 3: Three clean technical regime blocks (restrained fills; active Step 4 subtly highlighted)
+    c3x, c3w = 105.5, 59.5
+    rh = 18.0
 
-    def _regime_card(
+    def _regime_block(
         y_bot: float,
-        stripe_c: str,
-        border_c: str,
-        bg_c: str,
+        ec: str,
+        bg: str,
+        title_color: str,
         title: str,
-        tag: str,
-        tag_solid: bool,
-        footer: str,
+        body: str,
+        *,
+        lw: float = 0.85,
     ) -> Tuple[float, float, float, float]:
-        lw_card = 1.05 if tag_solid else 0.78
-        _f1_box(ax_b, c3x, y_bot, c3w, rh, fc=bg_c, ec=border_c, lw=lw_card, r=1.8, z=2)
-        ax_b.add_patch(
-            patches.FancyBboxPatch(
-                (c3x, y_bot),
-                1.6,
-                rh,
-                boxstyle="round,pad=0.0,rounding_size=0.8",
-                lw=0,
-                facecolor=stripe_c,
-                zorder=4,
-            )
-        )
-        ix, iy, iw, ih = c3x + 3.4, y_bot + 2.1, 16.5, 13.6
-        _f1_box(ax_b, ix, iy, iw, ih, fc="#FFFFFF", ec=_F1_BORDER, lw=0.60, r=1.1, z=4)
+        _f1_rect(ax_b, c3x, y_bot, c3w, rh, fc=bg, ec=ec, lw=lw, z=2)
+        div_x = c3x + 19.6
+        ax_b.plot([div_x, div_x], [y_bot + 2.0, y_bot + rh - 2.0], color=_F1_DIV, lw=0.60, zorder=3)
+        tx0 = div_x + 2.2
+        ax_b.text(tx0, y_bot + rh - 4.3, title, ha="left", va="center", fontsize=6.65, fontweight="bold", color=title_color, zorder=5)
+        ax_b.text(tx0, y_bot + 6.4, body, ha="left", va="center", fontsize=5.90, color=_F1_TEXT, linespacing=1.34, zorder=5)
+        return (c3x + 3.6, y_bot + 2.6, 13.4, 11.4)
 
-        tx0 = ix + iw + 2.4
-        pill_w, pill_h = 15.0, 5.0
-        px, py = c3x + c3w - pill_w - 1.8, y_bot + rh - pill_h - 1.9
-        if tag_solid:
-            _f1_box(ax_b, px, py, pill_w, pill_h, fc=stripe_c, ec="none", lw=0, r=1.1, z=5)
-            tag_color = "white"
-        else:
-            _f1_box(ax_b, px, py, pill_w, pill_h, fc="#FFFFFF", ec=stripe_c, lw=0.75, r=1.1, z=5)
-            tag_color = stripe_c
-        ax_b.text(px + pill_w / 2, py + pill_h / 2 - 0.05, tag, ha="center", va="center", fontsize=5.8, fontweight="bold", color=tag_color, zorder=6)
-
-        ax_b.text(tx0, y_bot + rh - 4.4, title, ha="left", va="center", fontsize=6.7, fontweight="bold", color=_F1_INK, zorder=5)
-        ax_b.text(tx0, y_bot + 5.6, footer, ha="left", va="center", fontsize=5.95, color=_F1_TEXT, linespacing=1.34, zorder=5)
-        return (ix + 1.4, iy + 1.4, iw - 2.8, ih - 2.8)
-
-    # Regime A: Neutral Slate
-    ix, iy, iw, ih = _regime_card(
-        46.7,
-        "#64748B",
-        _F1_LINE,
+    # Regime A: Crisp white with Teal accent (near floor, retain zero-shot)
+    ix, iy, iw, ih = _regime_block(
+        44.0,
+        _F1_TEAL,
         "#FFFFFF",
-        "Regime A",
-        "Retain ZS",
-        False,
-        "Near-floor: skip TTA\n" + r"$\mathbf{v}_{s,i}^{\mathrm{out}} = \mathbf{v}_{s,i}^{(0)}$",
+        _F1_TEAL_TXT,
+        "Regime A: Retain zero-shot",
+        "Near noise floor; skip updates\n" + r"$\mathbf{v}_{s,i}^{\mathrm{out}} = \mathbf{v}_{s,i}^{(0)}$",
+        lw=0.82,
     )
-    ax_b.plot([ix, ix, ix + iw], [iy + ih, iy, iy], color="#94A3B8", lw=0.6, zorder=5)
-    vz = np.array([0.88, 0.64, 0.64, 0.38, 0.38, 0.12])
-    vv = np.array([0.22, 0.26, 0.48, 0.50, 0.74, 0.78])
-    ax_b.plot(ix + vv * iw, iy + vz * ih, "-", color="#475569", lw=1.20, zorder=6)
-    ax_b.text(ix + iw * 0.90, iy + ih * 0.88, "ZS", ha="right", va="top", fontsize=5.3, fontweight="bold", color="#475569", zorder=6)
+    # Geophysics depth-down Vs(z) axis (Vs rightward across top, z downward along left)
+    ax_b.plot([ix, ix, ix + iw], [iy, iy + ih, iy + ih], color=_F1_RULE, lw=0.62, zorder=4)
+    ax_b.text(ix - 0.7, iy, r"$z$", ha="right", va="bottom", fontsize=5.2, color=_F1_MUTED)
+    ax_b.text(ix + iw, iy + ih + 0.6, r"$V_s$", ha="right", va="bottom", fontsize=5.2, color=_F1_MUTED)
+    vz = np.array([0.92, 0.66, 0.66, 0.38, 0.38, 0.10])
+    vv = np.array([0.18, 0.22, 0.48, 0.50, 0.76, 0.84])
+    ax_b.plot(ix + vv * iw, iy + vz * ih, "-", color=_F1_TEAL, lw=1.25, zorder=5)
+    ax_b.text(ix + iw * 0.94, iy + ih * 0.78, "ZS", ha="right", va="center", fontsize=5.4, fontweight="bold", color=_F1_TEAL_TXT, zorder=6)
 
-    # Regime B: Highlighted Steel Navy (active TTA path)
-    ix, iy, iw, ih = _regime_card(
-        25.6,
-        _F1_NAVY,
-        _F1_NAVY,
-        _F1_NAVY_BG,
-        "Regime B",
-        "Step 4: TTA",
-        True,
-        "Unfrozen Holdout ES\n+ exact disba rollback",
+    # Regime B: Subtle Okabe-Ito Blue highlight (active Step 4 Selective TTA path)
+    ix, iy, iw, ih = _regime_block(
+        23.0,
+        _F1_BLUE,
+        "#F3F8FD",
+        _F1_BLUE_TXT,
+        "Regime B: Step 4 (TTA)",
+        "Unfrozen Holdout ES refinement\n+ exact disba check / rollback",
+        lw=1.10,
     )
-    ax_b.plot([ix, ix, ix + iw], [iy + ih, iy, iy], color="#94A3B8", lw=0.6, zorder=5)
+    # Optimization loss vs iteration step s (Cartesian axes)
+    ax_b.plot([ix, ix, ix + iw], [iy + ih, iy, iy], color=_F1_RULE, lw=0.62, zorder=4)
+    ax_b.text(ix + iw, iy - 0.6, r"$s$", ha="right", va="top", fontsize=5.2, color=_F1_MUTED)
     ex_x = np.linspace(0.08, 0.92, 9)
-    ex_y = np.array([0.86, 0.54, 0.34, 0.22, 0.18, 0.25, 0.38, 0.54, 0.68])
-    ax_b.plot(ix + ex_x[:5] * iw, iy + ex_y[:5] * ih, "-", color=_F1_NAVY, lw=1.25, zorder=6)
-    ax_b.plot(ix + ex_x[4:] * iw, iy + ex_y[4:] * ih, "--", color="#94A3B8", lw=0.90, zorder=5)
-    ax_b.scatter([ix + ex_x[4] * iw], [iy + ex_y[4] * ih], s=22, marker="*", color=_F1_NAVY, edgecolors="white", linewidths=0.35, zorder=7)
-    ax_b.text(ix + ex_x[4] * iw + 0.5, iy + ex_y[4] * ih + 3.2, r"$s^\star$", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=_F1_NAVY, zorder=7)
+    ex_y = np.array([0.88, 0.54, 0.34, 0.22, 0.18, 0.25, 0.38, 0.54, 0.68])
+    ax_b.plot(ix + ex_x[:5] * iw, iy + ex_y[:5] * ih, "-", color=_F1_BLUE, lw=1.30, zorder=5)
+    ax_b.plot(ix + ex_x[4:] * iw, iy + ex_y[4:] * ih, "--", color=PALETTE["mid_gray"], lw=0.90, zorder=4)
+    ax_b.scatter([ix + ex_x[4] * iw], [iy + ex_y[4] * ih], s=22, marker="*", color=_F1_BLUE, edgecolors="white", linewidths=0.35, zorder=6)
+    ax_b.text(ix + ex_x[4] * iw + 0.4, iy + ex_y[4] * ih + 2.8, r"$s^\star$", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=_F1_BLUE_TXT, zorder=6)
 
-    # Regime C: Quiet Mineral Terracotta
-    ix, iy, iw, ih = _regime_card(
-        4.5,
-        _F1_RUST,
-        "#D6A592",
-        _F1_RUST_BG,
-        "Regime C",
-        "Audit / ZS",
-        False,
-        "Deep outliers (>10 km)\nSmoothness / Classical",
+    # Regime C: Crisp white with Vermillion accent; pale tint strictly below 10 km depth line
+    ix, iy, iw, ih = _regime_block(
+        2.0,
+        _F1_VERM,
+        "#FFFFFF",
+        _F1_VERM_TXT,
+        "Regime C: Audit / fallback",
+        "Deep outliers (>10 km artifacts)\nCheck smoothness; ZS / classical",
+        lw=0.82,
     )
-    ax_b.plot([ix, ix, ix + iw], [iy + ih, iy, iy], color="#94A3B8", lw=0.6, zorder=5)
-    oz = np.linspace(0.92, 0.08, 40)
-    ov_sm = 0.24 + 0.50 * (1.0 - oz)
+    y_10km = iy + ih * 0.72
+    ax_b.add_patch(patches.Rectangle((ix, iy), iw, y_10km - iy, facecolor=_F1_VERM_BG, lw=0, zorder=3))
+    ax_b.plot([ix, ix, ix + iw], [iy, iy + ih, iy + ih], color=_F1_RULE, lw=0.62, zorder=4)
+    ax_b.plot([ix, ix + iw], [y_10km, y_10km], ":", color=_F1_VERM, lw=0.65, alpha=0.80, zorder=4)
+    ax_b.text(ix - 0.7, iy, r"$z$", ha="right", va="bottom", fontsize=5.2, color=_F1_MUTED)
+    ax_b.text(ix + iw, iy + ih + 0.6, r"$V_s$", ha="right", va="bottom", fontsize=5.2, color=_F1_MUTED)
+    ax_b.text(ix + iw, y_10km + 0.5, "10 km", ha="right", va="bottom", fontsize=4.7, color=_F1_VERM_TXT, zorder=6)
+    oz = np.linspace(0.94, 0.08, 40)
+    ov_sm = 0.22 + 0.52 * (1.0 - oz)
     osc_env = np.where(oz < 0.72, np.sin(5.0 * np.pi * (0.72 - oz) / 0.64) * np.sin(np.pi * (0.72 - oz) / 0.64), 0.0)
     ov_wig = ov_sm + 0.17 * osc_env
-    ax_b.plot(ix + ov_sm * iw, iy + oz * ih, "--", color="#94A3B8", lw=0.85, zorder=5)
-    ax_b.plot(ix + np.clip(ov_wig, 0.08, 0.94) * iw, iy + oz * ih, "-", color=_F1_RUST, lw=1.15, zorder=6)
+    ax_b.plot(ix + ov_sm * iw, iy + oz * ih, "--", color=PALETTE["mid_gray"], lw=0.85, zorder=4)
+    ax_b.plot(ix + np.clip(ov_wig, 0.08, 0.94) * iw, iy + oz * ih, "-", color=_F1_VERM, lw=1.20, zorder=5)
 
-    # Three straight horizontal routing arrows with flush-left aligned S:/D: labels
-    ax_x0 = c2x + c2w + 0.5
-    ax_x1 = c3x - 0.5
-    lbl_x = ax_x0 + 2.2
+    # Three straight horizontal routing arrows with clean S:/D: threshold labels
+    ax_x0 = c2x + c2w + 0.4
+    ax_x1 = c3x - 0.4
+    lbl_x = ax_x0 + 2.0
     val_x = lbl_x + 3.4
 
     def _arrow_tag(y_line: float, rows: Sequence[Tuple[str, str]], color: str) -> None:
-        base_y = y_line + 1.6
+        base_y = y_line + 1.5
         step_y = 3.1
         for idx, (prefix, expr) in enumerate(reversed(rows)):
             yy = base_y + idx * step_y
-            ax_b.text(lbl_x, yy, prefix, ha="left", va="bottom", fontsize=5.65, fontweight="bold", color=color)
-            ax_b.text(val_x, yy, expr, ha="left", va="bottom", fontsize=5.65, color=color)
+            ax_b.text(lbl_x, yy, prefix, ha="left", va="bottom", fontsize=5.70, fontweight="bold", color=color)
+            ax_b.text(val_x, yy, expr, ha="left", va="bottom", fontsize=5.70, color=color)
 
-    _f1_straight_arrow(ax_b, ax_x0, 54.0, ax_x1, 54.0, color="#64748B", lw=1.00)
-    _arrow_tag(54.0, [("S:", r"$r_0 < 2.0$"), ("D:", r"$r_0 < 1.25$")], _F1_TEXT)
+    _f1_arrow(ax_b, ax_x0, 53.0, ax_x1, 53.0, color=_F1_TEAL, lw=1.00)
+    _arrow_tag(53.0, [("S:", r"$r_0 < 2.0$"), ("D:", r"$r_0 < 1.25$")], _F1_TEAL_TXT)
 
-    _f1_straight_arrow(ax_b, ax_x0, 34.5, ax_x1, 34.5, color=_F1_NAVY, lw=1.15)
-    _arrow_tag(34.5, [("S:", r"$r_0 \geq 2.0$"), ("D:", r"$[1.25, 3.0]$")], _F1_NAVY)
+    _f1_arrow(ax_b, ax_x0, 32.0, ax_x1, 32.0, color=_F1_BLUE, lw=1.15)
+    _arrow_tag(32.0, [("S:", r"$r_0 \geq 2.0$"), ("D:", r"$[1.25, 3.0]$")], _F1_BLUE_TXT)
 
-    _f1_straight_arrow(ax_b, ax_x0, 14.5, ax_x1, 14.5, color=_F1_RUST, lw=1.00)
-    _arrow_tag(14.5, [("D:", r"$r_0 > 3.0$")], _F1_RUST)
+    _f1_arrow(ax_b, ax_x0, 11.0, ax_x1, 11.0, color=_F1_VERM, lw=1.00)
+    _arrow_tag(11.0, [("D:", r"$r_0 > 3.0$")], _F1_VERM_TXT)
 
     return save_figure(fig, out_stem, formats=formats, dpi=dpi)
 

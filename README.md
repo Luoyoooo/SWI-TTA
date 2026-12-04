@@ -18,7 +18,7 @@
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0072B2.svg?style=flat-square" alt="MIT License"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10--3.11-009E73.svg?style=flat-square" alt="Python 3.10-3.11"></a>
-  <a href="https://github.com/Luoyoooo/SWI-TTA/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Luoyoooo/SWI-TTA/ci.yml?branch=main&style=flat-square&label=CPU%20CI" alt="CPU CI"></a>
+  <a href="https://github.com/Luoyoooo/SWI-TTA/actions/workflows/ci.yml"><img src="https://github.com/Luoyoooo/SWI-TTA/actions/workflows/ci.yml/badge.svg?branch=main" alt="CPU CI"></a>
   <a href="docs/FIGURE_TABLE_MAP.md"><img src="https://img.shields.io/badge/Figures%20%26%20Tables-Pure%20CPU%20Reproducible-D55E00.svg?style=flat-square" alt="Pure CPU Reproducible"></a>
 </p>
 

@@ -158,7 +158,7 @@ If you use **SWI-TTA**, its converged `disba` auditing protocol, or benchmark sp
 ```bibtex
 @unpublished{mao2026switta,
   title   = {Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion},
-  author  = {Mao, Rui and Cheng, Jing and Hu, Jiamin and Xie, Dan and Chen, Yongling},
+  author  = {Mao, Rui and Cheng, Jing and Hu, Jiamin and Chen, Yongling and Xie, Dan},
   year    = {2026},
   url     = {https://github.com/Luoyoooo/SWI-TTA},
   note    = {Manuscript and companion software SWI-TTA (v1.0.0)}

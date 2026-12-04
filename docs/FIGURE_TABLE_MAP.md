@@ -8,11 +8,11 @@ All manuscript figures and tables are reproduced purely on CPU via two single-co
 # Reproduce Graphical Abstract, Figures 1-9, and Figures S1-S5 (.pdf, .png @ 600 DPI, .svg)
 python scripts/reproduce_all_figures.py
 
-# Reproduce Tables 1-4 and Supplementary Tables S1-S3 (.md and booktabs .tex)
+# Reproduce the 7 quantitative summary tables (.md and booktabs .tex) supporting Tables 1-5 and Tables S1-S3
 python scripts/reproduce_tables.py
 ```
 
-The item numbers and output filenames below align 1-to-1 with the typeset manuscript.
+The figure output filenames below align 1-to-1 with the typeset manuscript. For backward compatibility with archived SHA-256 manifests and unit tests, `reproduce_tables.py` retains the legacy stems `table2_referee_convergence_and_tails` (manuscript Table 1) and `table1_benchmark_comparison` (manuscript Table 2); manuscript Table 5 extracts the primary test, DispFormer, and field summary rows from `tableS3_protocol_and_retrained_audit`, and Supplementary Table S4 documents pipeline hyperparameters statically from `configs/`.
 
 ## Main Figures and Graphical Abstract
 
@@ -43,10 +43,12 @@ The item numbers and output filenames below align 1-to-1 with the typeset manusc
 
 | Manuscript Item | Output Stem | Generator Function | Primary `results_summary/` Inputs |
 | :--- | :--- | :--- | :--- |
-| **Table 1** | `tables/table2_referee_convergence_and_tails.{md,tex}` | `make_table2_referee_convergence_and_tails` | `root_skipping_diagnostics.json`, `benchmark_overview.json` |
-| **Table 2** | `tables/table1_benchmark_comparison.{md,tex}` | `make_table1_benchmark_comparison` | `benchmark_overview.json`, `root_skipping_diagnostics.json` |
-| **Table 3** | `tables/table3_cross_backbone_diagnostics.{md,tex}` | `make_table3_cross_backbone_diagnostics` | `cross_backbone_diagnostics.json` |
-| **Table 4** | `tables/table4_safe_tta_validation_audit.{md,tex}` | `make_table4_safe_tta_validation_audit` | `safe_tta_validation_audit.json` |
-| **Table S1** | `tables/tableS1_noise_floor_calibration.{md,tex}` | `make_tableS1_noise_floor_calibration` | `calibration_and_domains.json` |
-| **Table S2** | `tables/tableS2_signature_bins.{md,tex}` | `make_tableS2_signature_bins` | `cross_backbone_diagnostics.json` |
-| **Table S3** | `tables/tableS3_protocol_and_retrained_audit.{md,tex}` | `make_tableS3_protocol_and_retrained_audit` | `operational_protocol_audit.json`, `operational_protocol_records.npz` |
+| **Table 1** (Solver convergence & tails) | `tables/table2_referee_convergence_and_tails.{md,tex}` | `make_table2_referee_convergence_and_tails` | `root_skipping_diagnostics.json`, `benchmark_overview.json` |
+| **Table 2** (Benchmark comparison) | `tables/table1_benchmark_comparison.{md,tex}` | `make_table1_benchmark_comparison` | `benchmark_overview.json`, `root_skipping_diagnostics.json` |
+| **Table 3** (Cross-backbone diagnostics) | `tables/table3_cross_backbone_diagnostics.{md,tex}` | `make_table3_cross_backbone_diagnostics` | `cross_backbone_diagnostics.json` |
+| **Table 4** (Safe-TTA validation audit) | `tables/table4_safe_tta_validation_audit.{md,tex}` | `make_table4_safe_tta_validation_audit` | `safe_tta_validation_audit.json` |
+| **Table 5** (Protocol summary; primary, DispFormer & field rows) | Subset of `tables/tableS3_protocol_and_retrained_audit.{md,tex}` | `make_tableS3_protocol_and_retrained_audit` | `operational_protocol_audit.json`, `operational_protocol_records.npz` |
+| **Table S1** (Noise-floor calibration) | `tables/tableS1_noise_floor_calibration.{md,tex}` | `make_tableS1_noise_floor_calibration` | `calibration_and_domains.json` |
+| **Table S2** (Stratified $r_0^{\mathrm{GT}}$ bins) | `tables/tableS2_signature_bins.{md,tex}` | `make_tableS2_signature_bins` | `cross_backbone_diagnostics.json` |
+| **Table S3** (Full 14-cohort protocol & retrained audit) | `tables/tableS3_protocol_and_retrained_audit.{md,tex}` | `make_tableS3_protocol_and_retrained_audit` | `operational_protocol_audit.json`, `operational_protocol_records.npz` |
+| **Table S4** (Ten evaluated neural pipeline definitions) | Static hyperparameter specification (`configs/`) | N/A (configuration table) | `configs/methods.yaml` |

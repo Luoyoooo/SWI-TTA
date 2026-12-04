@@ -79,16 +79,16 @@
           <div class="kpi-label">Artificial shallow &gt;20% tail collapsed via converged <code>disba</code> step <code>2.5&times;10<sup>&minus;5</sup> km/s</code></div>
         </div>
         <div class="kpi-card">
+          <div class="kpi-value kpi-vermilion">+21.86% <em>V<sub>s</sub></em> RMSE</div>
+          <div class="kpi-label">Deep Benchmark error rose even as held-out dispersion misfit fell (<code>1.681%&rarr;1.668%</code>)</div>
+        </div>
+        <div class="kpi-card">
           <div class="kpi-value kpi-teal">13.47% lower RMSE</div>
-          <div class="kpi-label">Shallow test benchmark versus full-array early stopping, with 50.0% fewer solver calls</div>
+          <div class="kpi-label">Shallow test benchmark vs. full-array early stopping, with 50.0% fewer deployment calls</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value kpi-blue">76.9% fewer calls</div>
-          <div class="kpi-label">Deep test benchmark versus full-array early stopping, at similar mean velocity error</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value kpi-teal">+67.5% Saved</div>
-          <div class="kpi-label">Exact <code>disba</code> forward evaluations saved on CSRM field array via <code>r<sub>0</sub></code> routing</div>
+          <div class="kpi-value kpi-blue">76.9% / 67.5% saved</div>
+          <div class="kpi-label">Deployment calls cut on Deep Benchmark &amp; CSRM (<code>+16.1%</code> under pervasive LongBeach shift)</div>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
       <p class="section-eyebrow">Section 3 &middot; Forward-Solver Convergence Audit</p>
       <h2 class="section-title">Hidden Pitfall: Coarse Root Bracketing Skips Mode 0 on Shallow LVZs</h2>
       <p class="section-lead">
-        Under <code>disba</code>&rsquo;s default search step (<code>&Delta;c = 5.0&times;10<sup>&minus;3</sup> km/s</code>), quasi-degenerate osculation between Mode 0 and Mode 1 in shallow profiles containing sub-resolvable low-velocity zones triggers catastrophic artificial misfit tails. Refining solely to <code>&Delta;c = 2.5&times;10<sup>&minus;5</sup> km/s</code> recovers Mode 0 without changing a single velocity layer.
+        Under <code>disba</code>&rsquo;s default search step (<code>&Delta;c = 5.0&times;10<sup>&minus;3</sup> km/s</code>), closely spaced Mode 0 and Mode 1 branches in shallow profiles containing sub-resolvable low-velocity zones trigger artificial &gt;20% misfit tails. Refining solely to <code>&Delta;c = 2.5&times;10<sup>&minus;5</sup> km/s</code> recovers Mode 0 without changing a single velocity layer.
       </p>
 
       <div class="lvz-strip" aria-label="Six representative shallow LVZ profiles">
@@ -192,7 +192,7 @@
       <div class="panel-card">
         <div class="tab-pane active" data-tab-id="reg-fig2">
           <img class="figure-img" src="assets/figures/main/fig03_benchmark_overview.png" onerror="this.onerror=null;this.src='../figures/main/fig03_benchmark_overview.png';" alt="Figure 3: Three-benchmark performance comparison">
-          <p class="figure-caption"><strong>Figure 3.</strong> Input alignment removes major cross-grid error at zero gradient cost. Subsequent TTA cuts <em>V<sub>s</sub></em> RMSE by <code>&minus;57.79%</code> under strong prior shift (LongBeach-Matched), yet degrades Deep Benchmark RMSE by <code>+21.86%</code> even while held-out dispersion misfit decreases from <code>1.681%</code> to <code>1.668%</code>.</p>
+          <p class="figure-caption"><strong>Figure 3.</strong> Input alignment removes major cross-grid error at zero gradient cost. Subsequent TTA cuts <em>V<sub>s</sub></em> RMSE by <code>&minus;57.79%</code> under strong prior shift (LongBeach-Matched), but degrades Deep Benchmark RMSE by <code>+21.86%</code> even while held-out dispersion misfit decreases from <code>1.681%</code> to <code>1.668%</code>.</p>
         </div>
         <div class="tab-pane" data-tab-id="reg-fig4">
           <img class="figure-img" src="assets/figures/main/fig04_openswi_signature_curves.png" onerror="this.onerror=null;this.src='../figures/main/fig04_openswi_signature_curves.png';" alt="Figure 4: OpenSWI three-domain noise-floor signature curves">
@@ -200,15 +200,15 @@
         </div>
         <div class="tab-pane" data-tab-id="reg-fig5">
           <img class="figure-img" src="assets/figures/main/fig05_cross_backbone_signatures.png" onerror="this.onerror=null;this.src='../figures/main/fig05_cross_backbone_signatures.png';" alt="Figure 5: Cross-backbone OpenSWI vs DispFormer comparison">
-          <p class="figure-caption"><strong>Figure 5.</strong> Architecture-independent three-regime transitions across OpenSWI-Transformer and DispFormer, including consistent below-floor degradation in <code>[0, 1)</code> on clean retrained seeds (<code>+13.25%</code> OpenSWI, <code>+15.24%</code> DispFormer).</p>
+          <p class="figure-caption"><strong>Figure 5.</strong> OpenSWI-Transformer and DispFormer share below-floor overfitting on clean retrained seeds (<code>+13.25%</code> OpenSWI, <code>+15.24%</code> DispFormer), intermediate-shift recovery, and deep <code>&gt;10&times;</code> instability, while the improvement crossover ratio remains backbone- and domain-dependent.</p>
         </div>
         <div class="tab-pane" data-tab-id="reg-fig6">
           <img class="figure-img" src="assets/figures/main/fig06_noise_amplitude_scan.png" onerror="this.onerror=null;this.src='../figures/main/fig06_noise_amplitude_scan.png';" alt="Figure 6: Controlled noise amplitude scan 0.5x to 4.0x">
-          <p class="figure-caption"><strong>Figure 6.</strong> Scaling observational noise from <code>0.5&times;</code> to <code>4.0&times;</code> on identical profiles flips 50-step refinement monotonically from <code>&minus;9.56%</code> gain to <code>+46.93%</code> harm while unlabeled classical calibration <code>&sigma;&#770;<sub>D</sub></code> tracks true noise linearly (<code>0.929&ndash;0.953&times;</code>) and Holdout ES improves every noise level.</p>
+          <p class="figure-caption"><strong>Figure 6.</strong> Scaling observational noise from <code>0.5&times;</code> to <code>4.0&times;</code> on identical profiles flips 50-step refinement monotonically from <code>&minus;9.56%</code> gain to <code>+46.93%</code> harm while unlabeled classical calibration <code>&sigma;&#770;<sub>D</sub></code> tracks true noise linearly (<code>0.929&ndash;0.953&times;</code>) and Holdout ES outperforms 50-step refinement at every noise level (still degrading <code>+12.51%</code> at <code>4.0&times;</code>).</p>
         </div>
         <div class="tab-pane" data-tab-id="reg-fig7">
           <img class="figure-img" src="assets/figures/main/fig07_safe_tta_failure_attribution.png" onerror="this.onerror=null;this.src='../figures/main/fig07_safe_tta_failure_attribution.png';" alt="Figure 7: Single-threshold discrepancy stopping failure attribution">
-          <p class="figure-caption"><strong>Figure 7.</strong> Why single-threshold Morozov discrepancy stopping (<code>m<sub>i</sub> &le; &alpha;&sigma;&#770;<sub>D</sub></code>) fails simultaneous shallow and deep validation (<code>0/4</code>): shallow transition-band (<code>1 &lt; r<sub>0</sub> &le; 2</code>) overshoot demands <code>&alpha; &ge; 2.0</code>, whereas deep <code>r<sub>0</sub> &gt; 5</code> outliers inject &gt;10 km crustal oscillations.</p>
+          <p class="figure-caption"><strong>Figure 7.</strong> Why the coupled discrepancy-stopping controller (Safe-TTA, <code>m<sub>i</sub> &le; &alpha;&sigma;&#770;<sub>D</sub></code>) fails simultaneous shallow and deep validation (<code>0/4</code>): shallow near-floor (<code>1 &lt; r<sub>0</sub> &le; 2</code>) overshoot demands <code>&alpha; &ge; 2.0</code>, whereas deep <code>r<sub>0</sub> &gt; 5</code> outliers inject &gt;10 km crustal oscillations.</p>
         </div>
       </div>
     </div>
@@ -217,10 +217,10 @@
   <!-- Section 3: Field Array Evidence -->
   <section id="field" class="section">
     <div class="container" data-tab-group="field">
-      <p class="section-eyebrow">Section 6.2 &middot; Field Array Consistency</p>
+      <p class="section-eyebrow">Section 6.3 &middot; Field Array Consistency</p>
       <h2 class="section-title">Contrasting Field Regimes: LongBeach Nodal Array vs. CSRM Grid</h2>
       <p class="section-lead">
-        The protocol selected 98.1% of LongBeach stations and used 16.1% more solver calls than full-array early stopping. It selected 21.6% of CSRM grid points and used 67.5% fewer calls. Field reference models share dispersion picks. Figures 8 and 9 show separate unscreened fixed-budget comparisons.
+        The protocol selected 98.1% of LongBeach stations and used 16.1% more deployment calls than full-array early stopping, whereas on CSRM it selected 21.6% of grid points and saved 67.5% of calls. Because field reference models share dispersion picks with OpenSWI, lateral correlation measures structural consistency rather than independent 1D accuracy (on CSRM, Low-DOF Adapter reaches <code>r<sub>ref</sub> = 0.806</code> while degrading synthetic Deep Benchmark <em>V<sub>s</sub></em> RMSE by <code>+6.00%</code>). Figures 8 and 9 show unscreened fixed-budget depth slices alongside the #10067 profile.
       </p>
 
       <div class="tab-bar">
@@ -274,8 +274,8 @@
   <!-- Section 4: Four-Step Operational Protocol & 14-Cohort Audit -->
   <section id="protocol" class="section section-alt">
     <div class="container">
-      <p class="section-eyebrow">Section 6.2 &amp; Table S3 &middot; Reproducible Operational Workflow</p>
-      <h2 class="section-title">Station selection versus full-array early stopping</h2>
+      <p class="section-eyebrow">Section 6.2, Table 5 &amp; Table S3 &middot; Reproducible Operational Workflow</p>
+      <h2 class="section-title">Physics Guardrails and Selective Test-Time Refinement</h2>
       <p class="section-lead">
         Implemented in <code>swi_tta.adaptation.safe_tta.run_operational_protocol</code>: (1) zero-leakage input alignment, (2) converged <code>disba</code> verification and <code>&sigma;&#770;<sub>D</sub></code> calibration, (3) validation-locked regime-aware <code>r<sub>0</sub></code> screening, and (4) unfrozen internal 80/20 Holdout ES with exact full-kept rollback (hard freezing at <code>z &gt; &lambda;<sub>max</sub>/3</code> is disabled by default after full validation ablation revealed an <code>18.84 pp</code> shallow penalty).
       </p>
@@ -300,17 +300,17 @@
               <th>Cohort &amp; Backbone</th>
               <th>Routing Rule</th>
               <th>50-Step</th>
-              <th>Full-array Holdout ES</th>
+              <th>Full-Array HES</th>
               <th>4-Step Protocol</th>
               <th>Routed (Rev.)</th>
-              <th>Calls saved vs full array</th>
+              <th>Deploy. Calls Saved</th>
             </tr>
           </thead>
           <tbody id="protocol-tbody"></tbody>
         </table>
       </div>
       <p class="figure-caption">
-        Synthetic RMSE changes are relative to aligned zero-shot inference. Solver-call savings are relative to full-array early stopping and include screening and final verification. With 94.5% of LongBeach-matched synthetic profiles selected, the protocol used 12.1% more calls for similar mean velocity error.
+        Synthetic RMSE changes are relative to Input-Aligned Zero-Shot (summarized in manuscript Table 5 and audited in full across all 14 cohorts in Supplementary Table S3). Deployment call savings are relative to full-array Holdout ES (excluding one-time domain calibration) and include screening and final verification; with 94.5% of LongBeach-matched synthetic profiles selected, screening added 12.1% to deployment calls at similar mean velocity error.
       </p>
     </div>
   </section>
@@ -340,7 +340,7 @@ python scripts/verify_install.py
 # Full unit, invariant, zero-leakage &amp; hygiene suite (~5 s)
 pytest -v
 
-# Reproduce all 7 tables and 15 figures purely on CPU (~22 s)
+# Reproduce all 7 summary tables and 15 figures purely on CPU (~22 s)
 python scripts/reproduce_tables.py
 python scripts/reproduce_all_figures.py</pre>
         </div>

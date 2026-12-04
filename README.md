@@ -17,7 +17,7 @@
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0072B2.svg?style=flat-square" alt="MIT License"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-009E73.svg?style=flat-square" alt="Python 3.10 | 3.11"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10--3.11-009E73.svg?style=flat-square" alt="Python 3.10-3.11"></a>
   <a href="https://github.com/Luoyoooo/SWI-TTA/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Luoyoooo/SWI-TTA/ci.yml?branch=main&style=flat-square&label=CPU%20CI" alt="CPU CI"></a>
   <a href="docs/FIGURE_TABLE_MAP.md"><img src="https://img.shields.io/badge/Figures%20%26%20Tables-Pure%20CPU%20Reproducible-D55E00.svg?style=flat-square" alt="Pure CPU Reproducible"></a>
 </p>
@@ -57,7 +57,7 @@ pytest -v
 # 3. Inspect closed-loop 14-cohort operational protocol summary (< 1 s)
 python scripts/run_operational_protocol.py --summary-check
 
-# 4. Reproduce all 15 figures (PDF/PNG/SVG) and 7 tables (MD/LaTeX) on CPU (~22 s)
+# 4. Reproduce all 15 figures (PDF/PNG/SVG) and 7 summary tables (MD/LaTeX) on CPU (~22 s)
 python scripts/reproduce_tables.py
 python scripts/reproduce_all_figures.py
 ```
@@ -89,7 +89,7 @@ See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) for complete input/output schemas
 
 ---
 
-## Station selection versus full-array early stopping
+## Selective refinement versus full-array early stopping (Table 5 & Table S3)
 
 Synthetic percentages in the middle columns are changes in mean resolvable-depth velocity RMSE from the input-aligned zero-shot prediction (all OpenSWI checkpoints). The last column compares the protocol's solver calls directly with full-array early stopping.
 
@@ -110,7 +110,7 @@ On LongBeach Report, the protocol selected 98.1% of stations and used 16.1% more
 - **User Guide** ([`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)): Complete specification of data formats, units, CLI flags, Python APIs, and expected behaviors.
 - **Interactive Tutorials** ([`tutorials/`](tutorials/)): Three pure-CPU notebooks covering LVZ root-skipping auditing, zero-leakage & operational protocol execution, and figure/table reproduction.
 - **Operational Decision Protocol** ([`docs/PROTOCOL.md`](docs/PROTOCOL.md)): Step-by-step deployment guidelines and freeze-depth ablation rationale.
-- **Figure & Table Provenance** ([`docs/FIGURE_TABLE_MAP.md`](docs/FIGURE_TABLE_MAP.md)): Exact item-to-generator mapping for all 15 figures and 7 tables.
+- **Figure & Table Provenance** ([`docs/FIGURE_TABLE_MAP.md`](docs/FIGURE_TABLE_MAP.md)): Exact item-to-generator mapping for all 15 figures and all manuscript/supplementary tables (Tables 1–5 and Tables S1–S4).
 - **Data Availability** ([`data/DATA_AVAILABILITY.md`](data/DATA_AVAILABILITY.md)): Upstream OpenSWI CC BY 4.0 access instructions and SHA-256 verification (`scripts/download_data.py`).
 
 ---
@@ -134,7 +134,7 @@ SWI-TTA/
 ├── data/                             # Deterministic spatial/period split manifests & upstream SHA-256 checksums
 ├── results_summary/                  # SHA-256-verified compact summary & per-station protocol audit archive
 ├── figures/                          # Pre-rendered Graphical Abstract, Figs 1-9, Figs S1-S5 (PDF/PNG/SVG)
-├── tables/                           # Generated Tables 1-4 and S1-S3 (Markdown & booktabs LaTeX)
+├── tables/                           # Generated 7 quantitative summary tables supporting Tables 1-5 & S1-S3 (MD & LaTeX)
 └── tests/                            # 22 unit, invariant, zero-leakage, reproduction & hygiene pytest checks
 ```
 
@@ -144,7 +144,7 @@ SWI-TTA/
 
 - **Name of the code/library**: `SWI-TTA` (Python package: `swi_tta`, v1.0.0; MIT License)
 - **Software support**: [GitHub issues](https://github.com/Luoyoooo/SWI-TTA/issues).
-- **Hardware requirements**: Multi-core CPU with 4 GB RAM reproduces installation checks, the live shallow LVZ root-skipping demo (`< 1 s`), unit tests, tutorials, and all 15 figures and 7 tables in `< 30 s`; an NVIDIA GPU (`>= 8 GB` VRAM) is optional for full raw-archive neural adaptation.
+- **Hardware requirements**: Multi-core CPU with 4 GB RAM reproduces installation checks, the live shallow LVZ root-skipping demo (`< 1 s`), unit tests, tutorials, and all 15 figures and 7 summary tables in `< 30 s`; an NVIDIA GPU (`>= 8 GB` VRAM) is optional for full raw-archive neural adaptation.
 - **Program language & dependencies**: Python (`3.10–3.11`) with `numpy`, `scipy`, `torch`, `disba` (`>= 0.7.0`), `numba`, `matplotlib`, `pyyaml`, `pillow`, `requests`, `tqdm`, and `pytest` (pinned in `requirements-lock.txt` and `environment.yml`).
 - **Program size**: `0.56 MB` source/scripts/configs/docs/tutorials/website/tests; `14.76 MB` SHA-256-verified summary & per-station protocol archive (`results_summary/`, 11 files); `2.86 MB` split manifests/checksums (`data/`); `25.25 MB` pre-rendered figures and tables (`43.42 MB` total working tree).
 - **Source code & project page**: <https://github.com/Luoyoooo/SWI-TTA> | <https://luoyoooo.github.io/SWI-TTA/>

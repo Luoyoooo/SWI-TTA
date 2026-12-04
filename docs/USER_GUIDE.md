@@ -7,7 +7,7 @@ This user guide documents the inputs, outputs, command-line options, Python API,
 ## 1. Computational Requirements and Installation
 
 ### Hardware Requirements
-- **Pure-CPU mode** (verification, unit tests, live LVZ root-skipping audit, tutorials, and complete reproduction of all 15 figures and 7 tables): multi-core CPU with 4 GB RAM (`< 30 s` total wall time).
+- **Pure-CPU mode** (verification, unit tests, live LVZ root-skipping audit, tutorials, and complete reproduction of all 15 figures and 7 quantitative summary tables supporting manuscript Tables 1–5 and Supplementary Tables S1–S3): multi-core CPU with 4 GB RAM (`< 30 s` total wall time).
 - **GPU mode** (optional; full-archive neural inference and test-time adaptation over raw OpenSWI archives): CUDA-capable GPU with >= 8 GB VRAM.
 
 ### Installation
@@ -107,7 +107,7 @@ Executes or verifies the four-step operational TTA protocol (`swi_tta.adaptation
 Inspect archived cross-backbone noise-floor signatures (`--summary-check`) or evaluate single-threshold discrepancy stopping (`--alpha`, `--sigma-hat-d`) on custom domains.
 
 ### 3.5 `scripts/reproduce_all_figures.py` & `scripts/reproduce_tables.py`
-Deterministically regenerate all 15 publication figures (`.pdf`, 600-DPI `.png`, `.svg`) and all 7 tables (`.md`, booktabs `.tex`) purely on CPU from `results_summary/`.
+Deterministically regenerate all 15 publication figures (`.pdf`, 600-DPI `.png`, `.svg`) and all 7 quantitative summary tables (`.md`, booktabs `.tex`; see `docs/FIGURE_TABLE_MAP.md` for exact mapping to manuscript Tables 1–5 and Tables S1–S4) purely on CPU from `results_summary/`.
 - **Options**:
   - `--summary-dir PATH` (default: `results_summary/`)
   - `--out-dir PATH` (default: `figures/` or `tables/`)
@@ -157,7 +157,7 @@ vs_out, info = run_operational_protocol(
 
 ### 4.4 Evaluation Metrics (`swi_tta.evaluation.metrics`)
 - `vs_rmse_res(vs_pred, vs_true, depth, z_res) -> dict`: Computes Resolvable-Depth `Vs` RMSE strictly over layers `z <= z_res_i` (perturbations at `z > z_res_i` produce zero change).
-- `disba_misfit_ho(pred_phase, obs_phase, obs_mask, ho_mask) -> float`: Relative L1 dispersion misfit on masked held-out periods.
+- `disba_misfit_ho(pred_phase, obs_phase, obs_mask, ho_mask) -> float`: Relative RMS dispersion misfit on masked held-out periods (matching Eq. 3 of the manuscript).
 
 ---
 

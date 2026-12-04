@@ -11,8 +11,9 @@ license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
     {name = "Rui Mao", email = "mao.beishui@gmail.com"},
-    {name = "Dan Xie", email = "zgm_470154502@sina.com"},
+    {name = "Jing Cheng", email = "2023050885@stu.cdut.edu.cn"},
     {name = "Jiamin Hu", email = "hjm9704@163.com"},
+    {name = "Dan Xie", email = "zgm_470154502@sina.com"},
     {name = "Yongling Chen", email = "cdlgdcyl@163.com"},
 ]
 keywords = [

@@ -10,7 +10,10 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-    {name = "SWI-TTA Authors"}
+    {name = "Rui Mao", email = "mao.beishui@gmail.com"},
+    {name = "Dan Xie", email = "zgm_470154502@sina.com"},
+    {name = "Jiamin Hu", email = "hjm9704@163.com"},
+    {name = "Yongling Chen", email = "cdlgdcyl@163.com"},
 ]
 keywords = [
     "geophysics",

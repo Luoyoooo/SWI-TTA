@@ -876,10 +876,11 @@ def make_fig03_benchmark_overview(
     cnf = cal["calibrated_noise_floors"]
     method_order = bo["method_order"]
 
-    fig = plt.figure(figsize=(DOUBLE_COL_IN, mm_to_in(152.0)))
-    outer = gridspec.GridSpec(2, 1, height_ratios=[1.20, 1.0], hspace=0.72, left=0.10, right=0.98, top=0.94, bottom=0.07)
-    gs_top = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=outer[0], wspace=0.30)
-    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], wspace=0.22)
+    fig = plt.figure(figsize=(DOUBLE_COL_IN, mm_to_in(148.0)))
+    # Top row (a-c) spans the full figure width; bottom row (d-e) indents left for bar labels
+    # so bbox_inches='tight' never creates asymmetric whitespace beside panel (a).
+    gs_top = gridspec.GridSpec(1, 3, left=0.095, right=0.985, top=0.955, bottom=0.595, wspace=0.28)
+    gs_bot = gridspec.GridSpec(1, 2, left=0.295, right=0.985, top=0.405, bottom=0.070, wspace=0.18)
 
     syn_panels = [
         ("longbeach_matched_shallow", "(a) LongBeach-Matched Shallow"),
@@ -986,15 +987,15 @@ def make_fig03_benchmark_overview(
         handles=handles,
         loc="upper center",
         ncol=4,
-        bbox_to_anchor=(0.53, 0.515),
+        bbox_to_anchor=(0.50, 0.515),
         fontsize=6.8,
-        columnspacing=0.8,
+        columnspacing=0.9,
         handletextpad=0.35,
     )
 
     field_panels = [
-        ("longbeach_report", "longbeach_tuning", "(d) LongBeach Report (3,705 stations)"),
-        ("csrm_report", "csrm_validation", "(e) CSRM Report (8,842 grid points)"),
+        ("longbeach_report", "longbeach_tuning", "(d) LongBeach Report (3 705 stations)"),
+        ("csrm_report", "csrm_validation", "(e) CSRM Report (8 842 grid points)"),
     ]
     bar_methods = [
         ("zero_shot_raw", "Zero-Shot (Raw)", "#8C8C8C"),
@@ -1033,7 +1034,16 @@ def make_fig03_benchmark_overview(
             bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#CCCCCC", alpha=0.9),
         )
         for bar, v in zip(bars, vals):
-            ax.text(v + max(vals) * 0.018, bar.get_y() + bar.get_height() / 2, f"{v:.2f}%", va="center", ha="left", fontsize=6.8)
+            ax.text(
+                v + max(vals) * 0.018,
+                bar.get_y() + bar.get_height() / 2,
+                f"{v:.2f}%",
+                va="center",
+                ha="left",
+                fontsize=6.8,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.82),
+                zorder=5,
+            )
         ax.set_yticks(y_pos)
         ax.set_yticklabels(labels_f if f_idx == 0 else [""] * len(labels_f), fontsize=7.0)
         ax.tick_params(axis="x", labelsize=7.0)

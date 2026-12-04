@@ -15,10 +15,32 @@ keywords:
   - computational seismology
   - scientific machine learning
 authors:
-  - name: "SWI-TTA Authors"
+  - family-names: "Mao"
+    given-names: "Rui"
+    email: "mao.beishui@gmail.com"
+    affiliation: "Research Center of Applied Geology, China Geological Survey"
+  - family-names: "Xie"
+    given-names: "Dan"
+    email: "zgm_470154502@sina.com"
+    affiliation: "Research Center of Applied Geology, China Geological Survey"
+  - family-names: "Hu"
+    given-names: "Jiamin"
+    email: "hjm9704@163.com"
+    affiliation: "Research Center of Applied Geology, China Geological Survey"
+  - family-names: "Chen"
+    given-names: "Yongling"
+    email: "cdlgdcyl@163.com"
+    affiliation: "Research Center of Applied Geology, China Geological Survey"
 preferred-citation:
   type: unpublished
   title: "Diagnosing dispersion-misfit decoupling and selective test-time refinement in neural surface-wave inversion"
   year: 2026
   authors:
-    - name: "SWI-TTA Authors"
+    - family-names: "Mao"
+      given-names: "Rui"
+    - family-names: "Xie"
+      given-names: "Dan"
+    - family-names: "Hu"
+      given-names: "Jiamin"
+    - family-names: "Chen"
+      given-names: "Yongling"

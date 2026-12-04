@@ -7,8 +7,8 @@
     "svg"
   ],
   "n_figures": 15,
-  "total_size_bytes": 26204550,
-  "total_size_mb": 24.9906,
+  "total_size_bytes": 26187229,
+  "total_size_mb": 24.9741,
   "figures": {
     "fig01_workflow_and_protocol": {
       "pdf": {
@@ -47,18 +47,18 @@
     "fig03_benchmark_overview": {
       "pdf": {
         "relative_path": "main/fig03_benchmark_overview.pdf",
-        "size_bytes": 70600,
-        "sha256": "41c257a7feedcf1ed0a2aa01cc69f8b4c198427dc61a06652033d58fd3d0cd86"
+        "size_bytes": 70869,
+        "sha256": "2e8c307ab0363155ba62aaea0a0f8392988d8d75cfff4d564c23e9b96213a729"
       },
       "png": {
         "relative_path": "main/fig03_benchmark_overview.png",
-        "size_bytes": 788689,
-        "sha256": "1591231bbcfc1e54522bfa2c4e7a213980b956773b6196e919bb6b6737dfa30e"
+        "size_bytes": 768920,
+        "sha256": "3528ad9346032d31691091471e08e30a61245a2a48c20d8383e5fb88e8838f66"
       },
       "svg": {
         "relative_path": "main/fig03_benchmark_overview.svg",
-        "size_bytes": 82864,
-        "sha256": "522dcc22f604f374c848b8bb67b1dbba4cbae191468fa883485be498af9af7cf"
+        "size_bytes": 85043,
+        "sha256": "3f0349bea0b0290518310b4a14f42424c1ea0339083ddf136e9c4ae82ea1d3d2"
       }
     },
     "fig04_openswi_signature_curves": {
